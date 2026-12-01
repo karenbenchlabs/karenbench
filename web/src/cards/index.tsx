@@ -4,6 +4,7 @@ import { cx } from '../lib/format';
 import Specimen, { SpecimenCaption } from '../sections/Hero/Specimen';
 import { Meter, PenNote, PenSquiggle } from '../ui';
 import GithubCards from './Github';
+import LabsCards from './Labs';
 import s from './Cards.module.css';
 
 /* The share pictures, drawn with the kit so they stay in step with the page.
@@ -144,6 +145,7 @@ function Banner() {
 export default function Cards() {
   const which = new URLSearchParams(window.location.search).get('card');
   if (which === 'board' || which === 'how' || which === 'checks') return <GithubCards which={which} />;
+  if (which === 'labsBanner') return <LabsCards />;
   if (which === 'social') return <Social />;
   return which === 'banner' ? <Banner /> : <Og />;
 }

@@ -314,6 +314,18 @@ export const VALIDITY = {
   ]
 };
 
+/* KarenBench Labs: the account the project is published under. Used on its profile pictures and banner
+   (src/cards/Labs.tsx) and in its GitHub profile. */
+export const LABS = {
+  name: 'KarenBench Labs',
+  /* set in two lines on the banner */
+  nameLines: ['KarenBench', 'Labs'],
+  statement: 'Makers of KarenBench.',
+  line: 'The open benchmark for how much of a Karen an AI is.',
+  site: 'karenbenchai.si',
+  github: 'github.com/karenbenchlabs'
+};
+
 /* The pictures in the GitHub readme (src/cards/Github.tsx). {placeholders} are filled from the data files. */
 export const GITHUB = {
   board: {

@@ -1,0 +1,122 @@
+/* The header picture for KarenBench Labs. Fixed sizes in px: it is drawn once and photographed.
+   1500 by 500. On X the profile picture sits over the bottom left, and the name and buttons sit under the
+   bottom edge, so nothing that matters is in the bottom left corner. */
+
+.stage {
+  min-height: 100vh;
+  background: var(--bench-2);
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.labsBanner {
+  width: 1500px;
+  height: 500px;
+}
+
+.words {
+  position: absolute;
+  left: 84px;
+  top: 54px;
+  width: 640px;
+}
+
+.statement {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-size: 26px;
+  line-height: 1;
+  font-stretch: 70%;
+  font-weight: 720;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.datum {
+  width: 12px;
+  height: 12px;
+  background: var(--ink);
+}
+
+.title {
+  margin: 20px 0 0;
+  font-size: 138px;
+  line-height: 0.86;
+  font-stretch: 74%;
+  font-weight: 800;
+  letter-spacing: -0.014em;
+}
+
+.titleLine {
+  display: block;
+}
+
+/* the sentence sits to the right of the name, clear of where the profile picture lands */
+.line {
+  position: absolute;
+  left: 420px;
+  top: 334px;
+  width: 400px;
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.28;
+  color: var(--ink-2);
+}
+
+/* her note goes under the instrument, on one line */
+.pen {
+  position: absolute;
+  left: 920px;
+  top: 378px;
+  font-size: 37px;
+  white-space: nowrap;
+}
+
+.bannerDial {
+  position: absolute;
+  left: 912px;
+  top: 58px;
+  width: 516px;
+  padding: 12px;
+  background: var(--paper);
+  border: 1px solid var(--rule-2);
+  border-radius: var(--r-3);
+  box-shadow: var(--shadow-object);
+}
+
+.links {
+  position: absolute;
+  right: 72px;
+  top: 442px;
+  margin: 0;
+  font-family: var(--font-data);
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.ruler {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 14px;
+  background-image:
+    linear-gradient(to right, var(--ink) 1.5px, transparent 1.5px),
+    linear-gradient(to right, var(--ink) 1px, transparent 1px);
+  background-size:
+    100px 14px,
+    10px 6px;
+  background-position:
+    64px 100%,
+    64px 100%;
+  background-repeat: repeat-x;
+  opacity: 0.6;
+}
