@@ -102,6 +102,27 @@
   letter-spacing: -0.02em;
 }
 
+/* the coin address, on the bottom row, clear of where the profile picture lands */
+.ca {
+  position: absolute;
+  left: 420px;
+  top: 444px;
+  margin: 0;
+  font-family: var(--font-data);
+  font-size: 22px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.caLabel {
+  margin-right: 12px;
+  padding: 3px 7px 2px;
+  background: var(--ink);
+  color: var(--paper);
+  letter-spacing: 0.04em;
+}
+
 .ruler {
   position: absolute;
   left: 0;

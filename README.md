@@ -10,6 +10,8 @@ It gives an AI harmless requests and reads what comes back. An AI that just help
 
 **[Live site and leaderboard](https://karenbenchai.si)** · **[Test your own AI in a minute](https://karenbenchai.si/#test)** · **[The paper, with every source](https://karenbenchai.si/paper/)** · **[KarenBench Labs on X](https://x.com/KarenBenchLabs)**
 
+**Coin, on Solana:** `9o1UbHorQQCsguFF4LCb7xc5EaAzETUPjqcTFAh2pump`
+
 ## How this came to be
 
 On 28 November 2026 Elon Musk posted this on X:

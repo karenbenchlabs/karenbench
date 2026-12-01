@@ -46,6 +46,44 @@
   color: var(--ink-2);
 }
 
+/* the coin address, whole, with a copy button */
+.coin {
+  margin-top: var(--s-5);
+  max-width: 30rem;
+}
+
+.coinLabel {
+  color: var(--ink-2);
+}
+
+.coinLine {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin-top: 6px;
+}
+
+.coinAddress {
+  min-width: 0;
+  font-size: 0.6875rem;
+  letter-spacing: -0.03em;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+}
+
+/* wide enough to set the whole address on one line at a comfortable size */
+@media (min-width: 480px) {
+  .coinAddress {
+    font-size: 0.8125rem;
+    letter-spacing: -0.02em;
+  }
+}
+
+.coinCopy {
+  flex: none;
+}
+
 .list {
   display: grid;
   gap: 2px;

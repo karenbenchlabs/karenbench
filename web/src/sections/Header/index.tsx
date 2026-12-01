@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import { SITE, SOCIAL } from '../../content/content';
+import { COIN, SITE, SOCIAL } from '../../content/content';
 import { kb } from '../../lib/kb';
 import { NAV, PRIMARY } from '../../lib/nav';
 import { cx } from '../../lib/format';
@@ -18,7 +18,7 @@ export function CoinSlot({ coin = SITE.coin, className }: { coin?: Coin; classNa
   if (!coin.address) return null;
   const a = coin.address;
   const short = a.length > 14 ? `${a.slice(0, 5)}…${a.slice(-5)}` : a;
-  const ticker = coin.ticker ? `$${coin.ticker.replace(/^\$/, '')}` : coin.chain;
+  const ticker = coin.ticker ? `${coin.ticker.replace(/^\$/, '')}` : COIN.short;
   return (
     <div className={cx(s.coin, className)}>
       {coin.link ? (
@@ -34,7 +34,7 @@ export function CoinSlot({ coin = SITE.coin, className }: { coin?: Coin; classNa
           {short}
         </span>
       </span>
-      <CopyButton compact text={a} label="Copy the coin address" copiedLabel="Copied" className={s.coinCopy} />
+      <CopyButton compact text={a} label={COIN.copy} copiedLabel={COIN.copied} className={s.coinCopy} />
     </div>
   );
 }

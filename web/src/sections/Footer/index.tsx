@@ -1,8 +1,8 @@
-import { FOOTER, POST, PROOF, SITE, SOCIAL, VALIDITY } from '../../content/content';
+import { COIN, FOOTER, POST, PROOF, SITE, SOCIAL, VALIDITY } from '../../content/content';
 import { kb } from '../../lib/kb';
 import { NAV, PRIMARY } from '../../lib/nav';
 import { cx } from '../../lib/format';
-import { PenNote, PenStars } from '../../ui';
+import { CopyButton, PenNote, PenStars } from '../../ui';
 import s from './Footer.module.css';
 
 export default function Footer() {
@@ -19,6 +19,15 @@ export default function Footer() {
             {version ? <span className={cx(s.version, 't-data')}>v{version}</span> : null}
           </a>
           <p className={cx(s.indie, 't-small')}>{FOOTER.indie}</p>
+          {SITE.coin.address ? (
+            <div className={s.coin}>
+              <p className={cx(s.coinLabel, 't-label')}>{COIN.label.replace('{chain}', SITE.coin.chain)}</p>
+              <div className={s.coinLine}>
+                <span className={cx(s.coinAddress, 't-data')}>{SITE.coin.address}</span>
+                <CopyButton compact text={SITE.coin.address} label={COIN.copy} copiedLabel={COIN.copied} className={s.coinCopy} />
+              </div>
+            </div>
+          ) : null}
         </div>
 
         <nav className={s.col} aria-label="Sections">

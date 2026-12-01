@@ -1,4 +1,4 @@
-import { LABS, PEN } from '../content/content';
+import { COIN, LABS, PEN, SITE } from '../content/content';
 import { cx } from '../lib/format';
 import { Meter, PenNote } from '../ui';
 import s from './Labs.module.css';
@@ -35,6 +35,12 @@ export default function LabsCards() {
         <div className={s.bannerDial}>
           <Meter value={NEEDLE} plateLeft={LABS.name} plateRight={LABS.site} label={LABS.name} />
         </div>
+        {SITE.coin.address ? (
+          <p className={s.ca}>
+            <span className={s.caLabel}>{COIN.short}</span>
+            {SITE.coin.address}
+          </p>
+        ) : null}
         <p className={s.links}>{LABS.github}</p>
         <div className={s.ruler} aria-hidden="true" />
       </div>

@@ -9,12 +9,21 @@
 export const SITE = {
   name: 'KarenBench',
   url: 'https://karenbenchai.si',
-  /* Filled in when there is something to show. Empty means the piece is not rendered at all. */
-  coin: { ticker: '', address: '', chain: 'Solana', link: '' },
+  /* The coin. ticker and link are still empty: they go in when the coin is live (link = its pump.fun page).
+     An empty address means the piece is not rendered at all. */
+  coin: { ticker: '', address: '9o1UbHorQQCsguFF4LCb7xc5EaAzETUPjqcTFAh2pump', chain: 'Solana', link: '' },
   x: 'https://x.com/KarenBenchLabs',
   xHandle: '@KarenBenchLabs',
   github: 'https://github.com/karenbenchlabs/karenbench',
   paper: '/paper/'
+};
+
+/* The words around the coin address. short stands in the header until there is a ticker. */
+export const COIN = {
+  short: 'CA',
+  label: 'Coin address on {chain}',
+  copy: 'Copy the coin address',
+  copied: 'Copied'
 };
 
 /* Where else to find us. The marks are the owners' own, unchanged. */
