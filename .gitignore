@@ -1,0 +1,20 @@
+# packages and builds
+node_modules/
+web/dist/
+
+# screenshots written by the tools
+web/shots/
+bench/shots/
+
+# the visitor feed keeps what people paste here. It never belongs in a repo.
+data/feed/
+
+# keys
+.env
+*.env
+
+# editors and systems
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

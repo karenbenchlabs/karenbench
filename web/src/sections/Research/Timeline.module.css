@@ -1,0 +1,160 @@
+.timeline {
+  min-width: 0;
+}
+
+.caption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: var(--s-5);
+  color: var(--ink);
+}
+
+/* The true scale ruler is for wide screens only. */
+.ruler {
+  display: none;
+}
+
+/* Phone: the ruler runs down the page. A graduated edge, a long tick at each moment. */
+.moments {
+  --n: 6;
+  display: grid;
+  background-image: repeating-linear-gradient(to bottom, var(--ink) 0 1px, transparent 1px 8px);
+  background-size: 5px 100%;
+  background-repeat: no-repeat;
+  border-left: 1px solid var(--ink);
+}
+
+.moment {
+  position: relative;
+  display: grid;
+  grid-template-columns: 4.1rem minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: baseline;
+  padding: 0 0 22px 26px;
+}
+
+.moment:last-child {
+  padding-bottom: 2px;
+}
+
+.moment::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.62rem;
+  width: 16px;
+  height: 2px;
+  background: var(--ink);
+}
+
+.date {
+  font-size: 1.625rem;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.what {
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+@media (min-width: 1000px) {
+  .ruler {
+    position: relative;
+    display: block;
+    padding-top: 15px;
+  }
+
+  .scale {
+    display: block;
+    width: 100%;
+    height: 58px;
+    overflow: visible;
+  }
+
+  .scale path {
+    fill: none;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .line {
+    stroke: var(--ink);
+    stroke-width: 1px;
+  }
+
+  .tick {
+    stroke: var(--ink);
+    stroke-width: 1px;
+  }
+
+  .tickMinor {
+    stroke: var(--ink);
+    stroke-width: 1px;
+    opacity: 0.45;
+  }
+
+  /* from a moment's true place on the ruler down to where its words are set */
+  .leader {
+    stroke: var(--ink);
+    stroke-width: 1px;
+    stroke-linejoin: round;
+    opacity: 0.4;
+  }
+
+  .dot {
+    stroke: var(--ink);
+    stroke-width: 7px;
+    stroke-linecap: round;
+  }
+
+  .decade {
+    --at: 0;
+    position: absolute;
+    top: 0;
+    left: calc(var(--at) * 100%);
+    transform: translateX(-50%);
+    font-size: 0.625rem;
+    line-height: 1;
+    color: var(--ink-3);
+  }
+
+  .moments {
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    background: none;
+    border-left: 0;
+  }
+
+  .moment {
+    display: block;
+    padding: 6px 18px 0 12px;
+    border-left: 1px solid rgba(20, 20, 23, 0.4);
+  }
+
+  .moment::before {
+    display: none;
+  }
+
+  .date {
+    display: block;
+    font-size: 1.75rem;
+  }
+
+  .what {
+    margin-top: 8px;
+    font-size: 0.875rem;
+    line-height: 1.42;
+  }
+}
+
+@media (min-width: 1280px) {
+  .date {
+    font-size: 2rem;
+  }
+
+  .what {
+    font-size: 0.9375rem;
+  }
+}

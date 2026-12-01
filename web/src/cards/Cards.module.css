@@ -1,0 +1,267 @@
+/* The share pictures. Fixed sizes in px: these are drawn once and photographed, not laid out. */
+
+.stage {
+  min-height: 100vh;
+  background: var(--bench-2);
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.og {
+  width: 1200px;
+  height: 630px;
+}
+
+.banner {
+  width: 1500px;
+  height: 500px;
+}
+
+/* GitHub's repository picture, 1280 by 640: the share picture, scaled to the height and centred */
+.social {
+  width: 1280px;
+  height: 640px;
+}
+
+.socialInner {
+  position: absolute;
+  left: 30px;
+  top: 0;
+  transform: scale(1.0159);
+  transform-origin: 0 0;
+}
+
+/* the graduated edge of the bench, as under the hero */
+.ruler {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 14px;
+  background-image:
+    linear-gradient(to right, var(--ink) 1.5px, transparent 1.5px),
+    linear-gradient(to right, var(--ink) 1px, transparent 1px);
+  background-size:
+    100px 14px,
+    10px 6px;
+  background-position:
+    64px 100%,
+    64px 100%;
+  background-repeat: repeat-x;
+  opacity: 0.6;
+}
+
+/* Shared print */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 32px;
+  line-height: 1;
+  font-stretch: 84%;
+  font-weight: 760;
+  letter-spacing: -0.005em;
+}
+
+.brand img {
+  width: 48px;
+  height: 48px;
+}
+
+.statement {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  font-size: 30px;
+  line-height: 1.14;
+  font-stretch: 70%;
+  font-weight: 720;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.datum {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-top: 9px;
+  background: var(--ink);
+}
+
+.sentence {
+  display: block;
+}
+
+.karen {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.squiggle {
+  position: absolute;
+  left: 0;
+  bottom: -0.09em;
+  width: 100%;
+}
+
+.url {
+  font-family: var(--font-data);
+  font-size: 27px;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+/* the instrument: just the meter, with the edge and shadow of the hero's panel */
+.dial {
+  padding: 14px;
+  background: var(--paper);
+  border: 1px solid var(--rule-2);
+  border-radius: var(--r-3);
+  box-shadow: var(--shadow-object);
+}
+
+/* 1200 by 630. Words on the left in three lines so the question reads at thumbnail size;
+   the dial top right, the specimen large under its corner, her note beside her. */
+.ogWords {
+  position: absolute;
+  left: 64px;
+  top: 46px;
+  width: 610px;
+}
+
+.og .brand {
+  font-size: 30px;
+  gap: 13px;
+}
+
+.og .brand img {
+  width: 44px;
+  height: 44px;
+}
+
+.ogWords .statement {
+  margin-top: 34px;
+}
+
+.ogTitle {
+  margin-top: 24px;
+  font-size: 104px;
+  line-height: 0.9;
+  font-stretch: 74%;
+  font-weight: 800;
+  letter-spacing: -0.014em;
+  max-width: 4.3em;
+}
+
+.ogWords .url {
+  position: absolute;
+  left: 0;
+  top: 488px;
+}
+
+.ogDial {
+  position: absolute;
+  left: 688px;
+  top: 44px;
+  width: 456px;
+}
+
+.ogJar {
+  position: absolute;
+  left: 534px;
+  top: 308px;
+  width: 266px;
+  max-width: none;
+  margin: 0;
+}
+
+.ogPen {
+  position: absolute;
+  left: 856px;
+  top: 350px;
+  width: 6.6em;
+  font-size: 43px;
+  white-space: normal;
+}
+
+.ogCaption {
+  position: absolute;
+  left: 856px;
+  top: 520px;
+  width: 288px;
+  display: grid;
+  gap: 8px;
+}
+
+/* 1500 by 500. On X the profile picture sits over the bottom left: nothing that matters is put there. */
+.bannerWords {
+  position: absolute;
+  left: 84px;
+  top: 62px;
+  width: 720px;
+}
+
+.bannerWords .statement {
+  font-size: 25px;
+  gap: 12px;
+}
+
+.bannerWords .sentence {
+  display: inline;
+}
+
+.bannerWords .datum {
+  width: 12px;
+  height: 12px;
+  margin-top: 8px;
+}
+
+.bannerTitle {
+  margin-top: 20px;
+  font-size: 96px;
+  line-height: 0.91;
+  font-stretch: 74%;
+  font-weight: 800;
+  letter-spacing: -0.014em;
+  max-width: 7.6em;
+}
+
+.bannerPen {
+  position: absolute;
+  left: 822px;
+  top: 62px;
+  width: 6.6em;
+  font-size: 34px;
+  white-space: normal;
+}
+
+.bannerJar {
+  position: absolute;
+  left: 818px;
+  top: 150px;
+  width: 196px;
+  max-width: none;
+  margin: 0;
+}
+
+.bannerDial {
+  position: absolute;
+  left: 1040px;
+  top: 96px;
+  width: 388px;
+  padding: 10px;
+}
+
+.bannerUrl {
+  position: absolute;
+  right: 72px;
+  top: 404px;
+  font-size: 26px;
+}

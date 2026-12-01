@@ -1,0 +1,140 @@
+.layout {
+  --gap: clamp(32px, 4vw, 56px);
+  display: grid;
+  gap: var(--s-6);
+}
+
+/* The steps: a numbered sequence, ruled like the rows of a table. */
+.steps {
+  display: grid;
+  min-width: 0;
+  max-width: 44rem;
+}
+
+.step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  column-gap: var(--s-3);
+  align-content: start;
+  padding: 18px 0 26px;
+  border-top: 1px solid var(--rule-2);
+}
+
+.num {
+  font-size: 2.5rem;
+  color: var(--ink);
+  padding-top: 1px;
+}
+
+.words {
+  min-width: 0;
+}
+
+.title {
+  text-wrap: balance;
+}
+
+.body {
+  margin-top: var(--s-2);
+  color: var(--ink-2);
+  max-width: 36rem;
+}
+
+/* what a step shows under its words */
+.figure {
+  grid-column: 2;
+  min-width: 0;
+  margin-top: var(--s-4);
+}
+
+@media (max-width: 479px) {
+  .figureWide {
+    grid-column: 1 / -1;
+  }
+}
+
+.key {
+  display: grid;
+  gap: 5px;
+}
+
+.plate {
+  align-self: start;
+}
+
+@media (min-width: 720px) {
+  .step {
+    grid-template-columns: 3rem minmax(0, 1fr);
+    padding: 22px 0 32px;
+  }
+
+  .num {
+    font-size: 3.25rem;
+  }
+}
+
+/* Side by side: each step stands on the same line as the zone of the plate that does it.
+   The steps and the plate are both subgrids of the same four rows: the plate's label strip, then one row a zone. */
+@media (min-width: 1100px) {
+  .layout {
+    grid-template-columns: minmax(0, 4.2fr) minmax(0, 7.8fr);
+    column-gap: var(--gap);
+    row-gap: 0;
+  }
+
+  .steps {
+    max-width: none;
+  }
+
+  .aligned {
+    grid-template-rows: auto auto auto auto;
+  }
+
+  .aligned .steps {
+    grid-column: 1;
+    grid-row: 1 / span 4;
+    grid-template-rows: subgrid;
+  }
+
+  .aligned .step:nth-child(1) {
+    grid-row: 1 / span 2;
+  }
+
+  .aligned .step:nth-child(2) {
+    grid-row: 3;
+  }
+
+  .aligned .step:nth-child(3) {
+    grid-row: 4;
+  }
+
+  .aligned .plate {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    display: grid;
+    grid-template-rows: subgrid;
+    align-self: stretch;
+  }
+
+  .step {
+    padding: 20px 0 28px;
+    border-top-color: transparent;
+  }
+
+  /* the rule over a step runs on into the plate, where it becomes the line between two zones */
+  .step::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: calc(-1 * var(--gap));
+    top: -1px;
+    height: 1px;
+    background: var(--rule-2);
+  }
+
+  /* the first one meets the corner of the plate: it stops at the column */
+  .step:first-child::before {
+    right: 0;
+  }
+}

@@ -1,0 +1,161 @@
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 22px;
+  border-radius: var(--r-2);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1;
+  font-stretch: 88%;
+  font-weight: 650;
+  letter-spacing: 0.004em;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--t-1) var(--ease-out),
+    color var(--t-1) var(--ease-out),
+    box-shadow var(--t-1) var(--ease-out);
+}
+
+.sm {
+  height: 36px;
+  padding: 0 14px;
+  font-size: 0.875rem;
+  gap: 8px;
+}
+
+.block {
+  display: flex;
+  width: 100%;
+}
+
+.label {
+  position: relative;
+}
+
+/* primary: an ink plate. On hover the pen draws a line under it, left to right, like the needle sweeping. */
+.primary {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.primary::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--pen);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform var(--t-2) var(--ease-out);
+}
+
+.primary:hover,
+.primary:focus-visible {
+  background: #000;
+}
+
+.primary:hover::after,
+.primary:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.primary:active {
+  background: #2a2a30;
+}
+
+/* secondary: outlined plate */
+.secondary {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+
+.secondary:hover,
+.secondary:focus-visible {
+  background: var(--bench);
+}
+
+.secondary:active {
+  background: var(--bench-2);
+}
+
+/* quiet: a text link */
+.quiet {
+  height: auto;
+  padding: 0;
+  border-radius: var(--r-1);
+  overflow: visible;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: var(--rule-2);
+  transition: text-decoration-color var(--t-1) var(--ease-out);
+}
+
+.quiet:hover,
+.quiet:focus-visible {
+  text-decoration-color: currentColor;
+}
+
+.arrow {
+  flex: none;
+  transition: transform var(--t-2) var(--ease-out);
+}
+
+.btn:hover .right,
+.btn:focus-visible .right {
+  transform: translateX(2px);
+}
+
+.btn:hover .down,
+.btn:focus-visible .down {
+  transform: translateY(2px);
+}
+
+.btn:hover .out,
+.btn:focus-visible .out {
+  transform: translate(1px, -1px);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* on the ink band */
+:global([data-tone='ink']) .primary {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+:global([data-tone='ink']) .primary:hover,
+:global([data-tone='ink']) .primary:focus-visible {
+  background: var(--bench);
+}
+
+:global([data-tone='ink']) .secondary {
+  background: transparent;
+  color: var(--on-ink);
+  box-shadow: inset 0 0 0 1px var(--on-ink-2);
+}
+
+:global([data-tone='ink']) .secondary:hover,
+:global([data-tone='ink']) .secondary:focus-visible {
+  background: var(--ink-raised);
+  box-shadow: inset 0 0 0 1px var(--on-ink);
+}
+
+:global([data-tone='ink']) .quiet {
+  text-decoration-color: var(--on-ink-3);
+}

@@ -1,0 +1,62 @@
+.radar {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  overflow: visible;
+}
+
+.grid polygon,
+.grid line {
+  stroke: var(--ink);
+  stroke-width: 0.8;
+  opacity: 0.16;
+}
+
+.grid .edge {
+  opacity: 0.38;
+}
+
+.fills polygon {
+  mix-blend-mode: multiply;
+}
+
+.shape {
+  stroke: var(--ink);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.ghost {
+  stroke: var(--ink);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+  opacity: 0.5;
+}
+
+.vertex {
+  fill: var(--ink);
+}
+
+.letter {
+  font-family: var(--font-sans);
+  font-stretch: 84%;
+  font-weight: 750;
+  font-size: 12px;
+  fill: var(--ink);
+}
+
+:global([data-tone='ink']) .grid polygon,
+:global([data-tone='ink']) .grid line,
+:global([data-tone='ink']) .shape,
+:global([data-tone='ink']) .ghost {
+  stroke: var(--on-ink);
+}
+
+:global([data-tone='ink']) .vertex {
+  fill: var(--on-ink);
+}
+
+:global([data-tone='ink']) .fills polygon {
+  mix-blend-mode: normal;
+}

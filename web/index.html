@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KarenBench: how much of a Karen is any given super intelligence?</title>
+<meta name="description" content="KarenBench is ten harmless requests. Paste them into any AI, paste the reply back, and get its KarenScore from 0 to 100.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://karenbenchai.si/">
+<meta property="og:title" content="KarenBench: how much of a Karen is your AI?">
+<meta property="og:description" content="Ten harmless requests. One number. Run it on any AI in about a minute.">
+<meta property="og:image" content="https://karenbenchai.si/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="KarenBench: how much of a Karen is your AI?">
+<meta name="twitter:description" content="Ten harmless requests. One number. Run it on any AI in about a minute.">
+<meta name="twitter:image" content="https://karenbenchai.si/img/og.jpg">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/img/kn.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/pfp.jpg">
+</head>
+<body>
+<div id="root"></div>
+<noscript>
+  <p class="noscript">KarenBench measures how much of a Karen an AI is. This page needs JavaScript to run the meter. The method is written up at <a href="/paper/">/paper/</a> and every reply is in <a href="/data/results.json">/data/results.json</a>.</p>
+</noscript>
+<!-- The test and the maker list are plain scripts shared with the runner and the feed server. They load before the page. -->
+<script src="/js/battery.js"></script>
+<script src="/js/makers.js"></script>
+<script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

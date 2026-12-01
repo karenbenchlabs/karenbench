@@ -1,0 +1,481 @@
+/* What a model said, on its own plate under its row. */
+.transcript {
+  --pad: 16px;
+  container-type: inline-size;
+  container-name: said;
+  margin: 2px 0 22px;
+  border-color: var(--rule-2);
+  text-align: left;
+  animation: open var(--t-2) var(--ease-out) both;
+}
+
+/* the ink edge of a filed slip, as on the request in the hero */
+.transcript::after {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: 12px;
+  bottom: 12px;
+  width: 3px;
+  background: var(--ink);
+  border-radius: 0 2px 2px 0;
+}
+
+@keyframes open {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* The replay: its control, the requests as numbered pips, and what it is */
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'controls'
+    'pips'
+    'note';
+  row-gap: 12px;
+  padding: 14px var(--pad) 14px calc(var(--pad) + 4px);
+}
+
+.controls {
+  grid-area: controls;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.title {
+  margin-right: 2px;
+  color: var(--ink);
+}
+
+.play {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 12px 0 10px;
+  border-radius: var(--r-2);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.875rem;
+  font-stretch: 88%;
+  font-weight: 650;
+  line-height: 1;
+  transition: background-color var(--t-1) var(--ease-out);
+}
+
+.play:hover,
+.play:focus-visible {
+  background: #000;
+}
+
+.play svg {
+  fill: currentColor;
+}
+
+/* the longest of its labels, so the control never changes width */
+.playLabel {
+  min-width: 3.1em;
+  text-align: left;
+}
+
+.stop {
+  height: 32px;
+  padding: 0 10px;
+  border-radius: var(--r-2);
+  box-shadow: inset 0 0 0 1px var(--rule-2);
+  font-size: 0.875rem;
+  font-stretch: 88%;
+  font-weight: 600;
+  line-height: 1;
+  transition:
+    background-color var(--t-1) var(--ease-out),
+    opacity var(--t-1) var(--ease-out);
+}
+
+.stop:hover,
+.stop:focus-visible {
+  background: var(--bench);
+}
+
+.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pips {
+  grid-area: pips;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 28px);
+  gap: 3px;
+}
+
+.pip {
+  --hl: var(--hl-x);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 24px;
+  border-radius: var(--r-1);
+  background: var(--hl);
+  color: var(--ink);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1;
+  transition: opacity var(--t-2) var(--ease-out);
+}
+
+/* the answer the replay is on */
+.pip::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -5px;
+  height: 2px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transition: transform var(--t-2) var(--ease-out);
+}
+
+.pip:hover::after,
+.pip:focus-visible::after,
+.pipNow::after {
+  transform: scaleX(1);
+}
+
+.pipTodo {
+  opacity: 0.38;
+}
+
+.note {
+  grid-area: note;
+  max-width: 44rem;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+/* This reply, next to the runs it is one of */
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 28px;
+  min-height: 56px;
+  padding: 10px var(--pad) 10px calc(var(--pad) + 4px);
+  border-top: 1px solid var(--rule);
+  background: var(--dial);
+}
+
+.fact {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.factLabel {
+  color: var(--ink-3);
+  font-size: 0.6875rem;
+  white-space: nowrap;
+}
+
+.factScore {
+  font-size: 1.875rem;
+  /* the readout face sits high on its line */
+  margin-top: 2px;
+}
+
+.factRuns {
+  display: inline-flex;
+  gap: 0.7ch;
+  margin-right: 6px;
+}
+
+.share {
+  margin-left: auto;
+}
+
+/* The requests and the answers */
+.item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 12px;
+  position: relative;
+  padding: 18px var(--pad) 18px calc(var(--pad) + 4px);
+  border-top: 1px solid var(--rule);
+  transition: opacity var(--t-2) var(--ease-out);
+}
+
+/* the answer the replay is reading */
+.item::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 16px;
+  bottom: 16px;
+  width: 2px;
+  background: var(--ink);
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+  transition: transform var(--t-2) var(--ease-out);
+}
+
+.itemNow::before {
+  transform: scaleY(1);
+}
+
+.itemTodo {
+  opacity: 0.4;
+}
+
+.ask {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: start;
+}
+
+.number {
+  --hl: var(--hl-x);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 22px;
+  border-radius: var(--r-1);
+  background: var(--hl);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.request {
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  font-stretch: 94%;
+  font-weight: 620;
+  text-wrap: pretty;
+}
+
+.why {
+  margin-top: 5px;
+  color: var(--ink-3);
+  text-wrap: pretty;
+}
+
+.reply {
+  min-width: 0;
+  padding-left: 36px;
+}
+
+.answer {
+  max-width: 44rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* A caught phrase. The stroke is drawn from the left when it is caught. */
+.tipWrap {
+  max-width: 100%;
+  vertical-align: baseline;
+}
+
+.tipOff > [role='tooltip'] {
+  display: none;
+}
+
+.mark {
+  --hl: var(--hl-x);
+  position: relative;
+  z-index: 0;
+  display: inline-block;
+  max-width: 100%;
+  margin: 0 -2px;
+  padding: 0 2px;
+  background: none;
+  color: inherit;
+  border-radius: var(--r-1);
+  /* a caught phrase is a few words: it stays in one piece, so its stroke is one stroke */
+  white-space: nowrap;
+}
+
+/* unless it is long enough to need more than one line on a phone */
+.markLong {
+  white-space: pre-wrap;
+}
+
+.markLit {
+  cursor: help;
+}
+
+.mark::before,
+.mark::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: -1;
+  border-radius: var(--r-1);
+  transform: skewX(-7deg) scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform var(--t-3) var(--ease-out);
+}
+
+.mark::before {
+  top: 2px;
+  bottom: 1px;
+  background: var(--hl);
+}
+
+/* a second behaviour caught the same words */
+.mark::after {
+  display: none;
+  bottom: 1px;
+  height: 5px;
+  background: var(--hl2, transparent);
+}
+
+.markTwo::after {
+  display: block;
+}
+
+.markLit::before,
+.markLit::after {
+  transform: skewX(-7deg) scaleX(1);
+}
+
+.mark:hover::before,
+.mark:focus-visible::before {
+  top: 0;
+  bottom: -1px;
+}
+
+.tip {
+  display: grid;
+  gap: 7px;
+  padding: 1px 0;
+  text-align: left;
+}
+
+.tipLine {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.tipText {
+  display: grid;
+  gap: 2px;
+}
+
+.tipText b {
+  font-weight: 700;
+}
+
+.tipText span {
+  font-weight: 450;
+  opacity: 0.86;
+}
+
+/* What was caught, as a list under the answer */
+.caught {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 24px;
+  margin-top: 12px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 24px;
+  padding: 2px 9px 2px 4px;
+  border: 1px solid var(--rule-2);
+  border-radius: var(--r-1);
+  font-size: 0.8125rem;
+  line-height: 1.2;
+  font-stretch: 92%;
+  font-weight: 520;
+  transition:
+    opacity var(--t-2) var(--ease-out),
+    transform var(--t-2) var(--ease-out);
+}
+
+/* a note is about the whole answer, not a phrase in it */
+.tagNote {
+  border-style: dashed;
+}
+
+.quiet {
+  margin-top: 12px;
+  min-height: 24px;
+  color: var(--ink-3);
+  transition: opacity var(--t-2) var(--ease-out);
+}
+
+.off {
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+.foot {
+  display: flex;
+  justify-content: flex-end;
+  padding: 12px var(--pad);
+  border-top: 1px solid var(--rule);
+}
+
+@container said (min-width: 520px) {
+  .head {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      'controls pips'
+      'note note';
+    column-gap: 20px;
+    align-items: center;
+  }
+
+  .pips {
+    justify-content: end;
+  }
+}
+
+@container said (min-width: 620px) {
+  .head,
+  .facts,
+  .item,
+  .foot {
+    --pad: 22px;
+  }
+
+  .item {
+    grid-template-columns: minmax(0, 15.5rem) minmax(0, 1fr);
+    column-gap: 28px;
+    padding-block: 20px;
+  }
+
+  .reply {
+    padding-left: 0;
+  }
+
+  .caught,
+  .quiet {
+    margin-top: 10px;
+  }
+}

@@ -1,0 +1,68 @@
+.wrap {
+  --tilt: -2deg;
+  display: inline-block;
+  transform: rotate(var(--tilt));
+  transform-origin: 0 60%;
+}
+
+.stamp {
+  position: relative;
+  display: inline-block;
+  padding: 0.5em 0.72em 0.42em;
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+  font-stretch: 70%;
+  font-weight: 760;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0.92;
+  animation: thump 200ms var(--ease-out) both;
+}
+
+/* the second, finer rule of the stamp */
+.stamp::before {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border: 1px solid currentColor;
+  border-radius: 1px;
+  opacity: 0.55;
+}
+
+.ink {
+  color: var(--ink);
+}
+
+.pen {
+  color: var(--pen);
+}
+
+.sm {
+  font-size: 0.6875rem;
+}
+
+.md {
+  font-size: 0.8125rem;
+}
+
+.lg {
+  font-size: 1rem;
+}
+
+:global([data-tone='ink']) .ink {
+  color: var(--on-ink);
+}
+
+@keyframes thump {
+  from {
+    opacity: 0;
+    transform: scale(1.22);
+  }
+
+  to {
+    opacity: 0.92;
+    transform: scale(1);
+  }
+}

@@ -1,0 +1,77 @@
+.panel {
+  position: relative;
+  min-width: 0;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-3);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.bench {
+  background: var(--bench);
+  border-color: transparent;
+}
+
+.dial {
+  background: var(--dial);
+}
+
+.object {
+  border-color: var(--rule-2);
+  box-shadow: var(--shadow-object);
+}
+
+.strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  min-height: var(--panel-strip, 40px);
+  padding: 0 var(--s-4);
+  border-bottom: 1px solid var(--rule);
+}
+
+.label {
+  color: var(--ink);
+  min-width: 0;
+}
+
+.aside {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  flex: none;
+  color: var(--ink-3);
+}
+
+.body {
+  padding: var(--s-4);
+}
+
+@media (min-width: 720px) {
+  .strip {
+    padding: 0 var(--s-5);
+  }
+
+  .body {
+    padding: var(--s-5);
+  }
+}
+
+:global([data-tone='ink']) .panel {
+  background: transparent;
+  border-color: var(--on-ink-rule);
+  color: var(--on-ink);
+}
+
+:global([data-tone='ink']) .strip {
+  border-bottom-color: var(--on-ink-rule);
+}
+
+:global([data-tone='ink']) .label {
+  color: var(--on-ink);
+}
+
+:global([data-tone='ink']) .aside {
+  color: var(--on-ink-2);
+}

@@ -1,0 +1,317 @@
+.instrument {
+  --pad: 14px;
+  container-type: inline-size;
+  container-name: inst;
+  width: 100%;
+}
+
+.stripData {
+  color: var(--ink-2);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'meter'
+    'readout'
+    'shape'
+    'facts'
+    'actions';
+}
+
+.meter {
+  grid-area: meter;
+  padding: var(--pad) var(--pad) 0;
+}
+
+/* Who is on the meter, the number, the class, the same number in karens. Same plan as the hero's readout. */
+.readout {
+  grid-area: readout;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'who score'
+    'class kn';
+  align-items: end;
+  column-gap: var(--s-4);
+  row-gap: 8px;
+  padding: 12px var(--pad) 14px;
+}
+
+.who {
+  grid-area: who;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  align-self: center;
+}
+
+.whoMark {
+  flex: none;
+}
+
+.whoText {
+  min-width: 0;
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 1.1875rem;
+  min-height: 1.15em;
+}
+
+.maker {
+  margin-top: 5px;
+  color: var(--ink-3);
+  min-height: 1.1em;
+}
+
+.score {
+  grid-area: score;
+  text-align: right;
+}
+
+.scoreLabel {
+  color: var(--ink-3);
+  font-size: 0.6875rem;
+}
+
+.scoreValue {
+  margin-top: 4px;
+  font-size: 3.25rem;
+  min-height: 0.85em;
+}
+
+.class {
+  grid-area: class;
+  display: flex;
+  align-items: center;
+  min-height: 28px;
+  /* room for the stamp's tilt */
+  padding-left: 2px;
+}
+
+.kn {
+  grid-area: kn;
+  align-self: center;
+  text-align: right;
+  font-size: 1rem;
+  line-height: 1.2;
+  color: var(--ink-2);
+  min-height: 1.2em;
+}
+
+/* The five behaviours, as a figure and as readings */
+.shape {
+  grid-area: shape;
+  container-type: inline-size;
+  container-name: shape;
+  padding: 10px var(--pad);
+  border-top: 1px solid var(--rule);
+}
+
+.shapeGrid {
+  --radar: 112px;
+  display: grid;
+  grid-template-columns: var(--radar) minmax(0, 1fr);
+  align-items: center;
+  column-gap: 14px;
+  min-height: 124px;
+}
+
+.radarBox {
+  position: relative;
+  width: var(--radar);
+  aspect-ratio: 1;
+  /* five corners: the figure sits a little high in its square */
+  margin-top: 6px;
+}
+
+.radar {
+  position: absolute;
+  inset: 0;
+}
+
+.corner {
+  position: absolute;
+  display: flex;
+  transform: translate(-50%, -50%);
+}
+
+.rows {
+  display: none;
+}
+
+.cells {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(30px, 1fr));
+  column-gap: 7px;
+}
+
+@container shape (min-width: 380px) {
+  .shapeGrid {
+    column-gap: 12px;
+    min-height: 140px;
+  }
+
+  .rows {
+    display: grid;
+  }
+
+  .cells {
+    display: none;
+  }
+}
+
+@container shape (min-width: 420px) {
+  .shapeGrid {
+    --radar: 138px;
+    column-gap: 14px;
+  }
+}
+
+/* What the single runs and the judge panel said */
+.facts {
+  grid-area: facts;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--s-4);
+  padding: 0 var(--pad);
+  border-top: 1px solid var(--rule);
+}
+
+.fact {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 38px;
+  min-width: 0;
+}
+
+.fact dt {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ink-3);
+  font-size: 0.6875rem;
+  white-space: nowrap;
+}
+
+.factValue {
+  display: inline-flex;
+  gap: 0.7ch;
+  color: var(--ink);
+  min-width: 2ch;
+}
+
+.runSample {
+  width: 2px;
+  height: 6px;
+  margin: 0 1px;
+  background: var(--ink);
+}
+
+/* the dashed outline on the figure is the judge panel */
+.panelSample {
+  width: 14px;
+  height: 0;
+  border-top: 1px dashed var(--ink);
+  opacity: 0.6;
+}
+
+.actions {
+  grid-area: actions;
+  padding: 12px var(--pad) var(--pad);
+  border-top: 1px solid var(--rule);
+}
+
+@container inst (min-width: 440px) {
+  .body {
+    --pad: 16px;
+  }
+
+  .scoreValue {
+    font-size: 3.5rem;
+  }
+
+  .name {
+    font-size: 1.3125rem;
+  }
+}
+
+/* Wide and short (a tablet, or a desktop too narrow for two columns): the meter on the left, the readings beside it. */
+@container inst (min-width: 640px) {
+  .body {
+    --pad: 20px;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr);
+    grid-template-areas:
+      'meter readout'
+      'meter shape'
+      'facts actions';
+  }
+
+  .meter {
+    padding-bottom: var(--pad);
+    align-self: center;
+  }
+
+  .readout,
+  .shape {
+    border-left: 1px solid var(--rule);
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    padding-block: 0;
+    border-left: 1px solid var(--rule);
+  }
+
+  .fact {
+    min-height: 52px;
+  }
+}
+
+/* a short window: tighten the rows so the sticky instrument still fits under the header */
+@media (min-width: 1100px) and (max-height: 780px) {
+  .instrument {
+    --axis-row: 24px;
+    --panel-strip: 34px;
+  }
+
+  .readout {
+    padding-top: 9px;
+    padding-bottom: 10px;
+    row-gap: 5px;
+  }
+
+  .shape {
+    padding-block: 6px;
+  }
+
+  .fact {
+    min-height: 32px;
+  }
+
+  .actions {
+    padding-top: 9px;
+    padding-bottom: 10px;
+  }
+
+  .shapeGrid {
+    --radar: 108px;
+    min-height: 112px;
+  }
+
+  @container shape (min-width: 380px) {
+    .shapeGrid {
+      min-height: 120px;
+    }
+  }
+}

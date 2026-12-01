@@ -1,0 +1,53 @@
+.head {
+  display: grid;
+  gap: var(--s-5);
+  margin-bottom: clamp(32px, 4vw, 56px);
+}
+
+.main {
+  max-width: 46rem;
+}
+
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: var(--s-4);
+  color: var(--ink);
+}
+
+/* the datum: a small square of ink, the mark a drawing is dimensioned from */
+.datum {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  background: currentColor;
+}
+
+.title {
+  margin: 0;
+}
+
+.body {
+  margin-top: var(--s-4);
+  max-width: 38rem;
+}
+
+.aside {
+  min-width: 0;
+}
+
+@media (min-width: 900px) {
+  .withAside {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+}
+
+:global([data-tone='ink']) .kicker {
+  color: var(--on-ink);
+}
+
+:global([data-tone='ink']) .body {
+  color: var(--on-ink-2);
+}

@@ -1,0 +1,118 @@
+.wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.tip {
+  position: absolute;
+  z-index: 30;
+  left: 50%;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--t-1) var(--ease-out),
+    transform var(--t-1) var(--ease-out),
+    visibility 0s linear var(--t-1);
+}
+
+.top {
+  bottom: calc(100% + 9px);
+  transform: translate(-50%, 3px);
+}
+
+.bottom {
+  top: calc(100% + 9px);
+  transform: translate(-50%, -3px);
+}
+
+.start {
+  left: 0;
+}
+
+.end {
+  left: auto;
+  right: 0;
+}
+
+.top.start,
+.top.end {
+  transform: translate(0, 3px);
+}
+
+.bottom.start,
+.bottom.end {
+  transform: translate(0, -3px);
+}
+
+.text {
+  display: block;
+  padding: 6px 9px 5px;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: var(--r-1);
+  font-size: 0.75rem;
+  line-height: 1.25;
+  font-stretch: 88%;
+  font-weight: 550;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  box-shadow: var(--shadow-float);
+}
+
+/* the leader: a hairline from the label to the thing */
+.tip::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  width: 1px;
+  height: 8px;
+  background: var(--ink);
+}
+
+.top::after {
+  top: 100%;
+}
+
+.bottom::after {
+  bottom: 100%;
+}
+
+.start::after {
+  left: 12px;
+}
+
+.end::after {
+  left: auto;
+  right: 12px;
+}
+
+.wrap:hover > .tip,
+.wrap:focus-within > .tip {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.wrap:hover > .top,
+.wrap:focus-within > .top,
+.wrap:hover > .bottom,
+.wrap:focus-within > .bottom {
+  transform: translate(-50%, 0);
+}
+
+.wrap:hover > .start,
+.wrap:focus-within > .start,
+.wrap:hover > .end,
+.wrap:focus-within > .end {
+  transform: translate(0, 0);
+}
+
+:global([data-tone='ink']) .text {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+:global([data-tone='ink']) .tip::after {
+  background: var(--paper);
+}

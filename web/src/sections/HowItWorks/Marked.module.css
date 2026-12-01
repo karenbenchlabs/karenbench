@@ -1,0 +1,188 @@
+.box {
+  position: relative;
+  min-width: 0;
+}
+
+/* the strokes sit under the words and over the paper */
+.text {
+  position: relative;
+  isolation: isolate;
+  font-size: 1rem;
+  line-height: 1.62;
+  color: var(--ink);
+  white-space: pre-line;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+
+.mark {
+  background: none;
+  color: inherit;
+  cursor: help;
+  border-radius: var(--r-1);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* One word of a marked phrase. The stroke is drawn under it, word after word, so a phrase that runs over
+   a line end is still one pass of the marker. Only the stroke moves, and only by transform. */
+.word {
+  --hl: var(--hl-x);
+  --hl2: var(--hl-x);
+  --wait: 0ms;
+  position: relative;
+}
+
+.word::before,
+.word::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: -1px;
+  right: -1px;
+  transform: skewX(-7deg) scaleX(0);
+  transform-origin: 0 50%;
+}
+
+.word::before {
+  top: 0.04em;
+  bottom: 0.02em;
+  background: var(--hl);
+}
+
+/* a second behaviour caught in the same words: a second, narrower pass under the first */
+.word::after {
+  display: none;
+  top: auto;
+  bottom: -0.16em;
+  height: 0.24em;
+  background: var(--hl2);
+}
+
+.two::after {
+  display: block;
+}
+
+.mark > .word:first-child::before,
+.mark > .word:first-child::after {
+  left: 0;
+  border-top-left-radius: var(--r-1);
+  border-bottom-left-radius: var(--r-1);
+}
+
+.mark > .word:last-child::before,
+.mark > .word:last-child::after {
+  right: 0;
+  border-top-right-radius: var(--r-1);
+  border-bottom-right-radius: var(--r-1);
+}
+
+.drawn .word::before,
+.drawn .word::after {
+  animation: stroke 170ms var(--ease-out) var(--wait) both;
+}
+
+@keyframes stroke {
+  from {
+    transform: skewX(-7deg) scaleX(0);
+  }
+
+  to {
+    transform: skewX(-7deg) scaleX(1);
+  }
+}
+
+/* pointed at: the pen underlines what the marker caught */
+.mark:hover,
+.mark:focus-visible,
+.markOn {
+  text-decoration: underline;
+  text-decoration-color: var(--ink);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+}
+
+.mark:focus-visible {
+  outline-offset: 2px;
+}
+
+/* The callout: the kit Tooltip's label and leader, placed by Marked over the line that is pointed at. */
+.tip {
+  --lead: 50%;
+  position: absolute;
+  z-index: 30;
+  left: 0;
+  bottom: 100%;
+  max-width: 100%;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(3px);
+  transition:
+    opacity var(--t-1) var(--ease-out),
+    transform var(--t-1) var(--ease-out),
+    visibility 0s linear var(--t-1);
+}
+
+.tipOpen {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.tip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: var(--lead);
+  width: 1px;
+  height: 7px;
+  background: var(--ink);
+}
+
+.tipText {
+  display: grid;
+  gap: 6px;
+  padding: 7px 10px 7px;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: var(--r-1);
+  box-shadow: var(--shadow-float);
+}
+
+.tipRow {
+  display: grid;
+  gap: 3px;
+}
+
+.tipAxis {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+.tipName {
+  font-size: 0.75rem;
+  line-height: 1.1;
+  font-stretch: 70%;
+  font-weight: 650;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.tipLabel {
+  font-size: 0.8125rem;
+  line-height: 1.25;
+  font-stretch: 92%;
+  font-weight: 500;
+  color: var(--on-ink-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawn .word::before,
+  .drawn .word::after {
+    animation: none;
+    transform: skewX(-7deg);
+  }
+}

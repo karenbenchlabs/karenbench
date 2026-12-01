@@ -1,0 +1,27 @@
+.section {
+  position: relative;
+  padding-block: var(--section-pad);
+}
+
+.compact {
+  padding-block: clamp(48px, 6vw, 88px);
+}
+
+.paper {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.bench {
+  background: var(--bench);
+  color: var(--ink);
+}
+
+.ink {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.inner {
+  position: relative;
+}

@@ -1,0 +1,522 @@
+/* The pictures in the GitHub readme. 1200 px wide, as tall as their content. They are photographed at twice
+   the size, so every size here is in px and nothing responds. */
+
+.stage {
+  min-height: 100vh;
+  background: var(--bench-2);
+}
+
+.sheet {
+  position: relative;
+  width: 1200px;
+  padding: 52px 64px 74px;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.head {
+  position: relative;
+  margin-bottom: 30px;
+}
+
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 19px;
+  line-height: 1;
+  font-stretch: 70%;
+  font-weight: 680;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.datum {
+  width: 12px;
+  height: 12px;
+  background: var(--ink);
+}
+
+.title {
+  margin-top: 16px;
+  font-size: 62px;
+  line-height: 0.98;
+  font-stretch: 78%;
+  font-weight: 780;
+  letter-spacing: -0.012em;
+}
+
+.sub {
+  margin-top: 16px;
+  max-width: 760px;
+  font-size: 23px;
+  line-height: 1.38;
+  color: var(--ink-2);
+}
+
+.pen {
+  position: absolute;
+  right: 0;
+  top: 22px;
+  width: 7.4em;
+  font-size: 38px;
+  white-space: normal;
+}
+
+.foot {
+  position: absolute;
+  left: 64px;
+  right: 64px;
+  bottom: 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 21px;
+  font-stretch: 84%;
+  font-weight: 760;
+}
+
+.brand img {
+  width: 26px;
+  height: 26px;
+}
+
+.host {
+  font-family: var(--font-data);
+  font-size: 19px;
+  letter-spacing: -0.02em;
+  color: var(--ink-2);
+}
+
+.ruler {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 14px;
+  background-image:
+    linear-gradient(to right, var(--ink) 1.5px, transparent 1.5px),
+    linear-gradient(to right, var(--ink) 1px, transparent 1px);
+  background-size:
+    100px 14px,
+    10px 6px;
+  background-position:
+    64px 100%,
+    64px 100%;
+  background-repeat: repeat-x;
+  opacity: 0.6;
+}
+
+.note {
+  margin-top: 20px;
+  max-width: 900px;
+  font-size: 20px;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+
+/* ---------------------------------------------------------------- the leaderboard */
+
+.thead,
+.row {
+  display: grid;
+  grid-template-columns: 34px 262px minmax(0, 1fr) 62px 250px;
+  column-gap: 16px;
+  align-items: center;
+}
+
+.thead {
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--ink);
+  align-items: end;
+}
+
+.scaleHead {
+  display: grid;
+  gap: 8px;
+}
+
+.scaleName {
+  font-size: 15px;
+  font-stretch: 70%;
+  font-weight: 650;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.zones {
+  position: relative;
+  display: block;
+  height: 42px;
+}
+
+.zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid var(--rule-2);
+  overflow: visible;
+}
+
+.zone::after {
+  content: '';
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  bottom: 0;
+  height: 6px;
+  background: var(--bench-2);
+}
+
+.zoneTop::after {
+  background: repeating-linear-gradient(115deg, var(--pen) 0 3px, transparent 3px 6px);
+}
+
+.zoneName {
+  position: absolute;
+  left: 5px;
+  top: 0;
+  font-size: 11.5px;
+  line-height: 1;
+  font-stretch: 64%;
+  font-weight: 650;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink-3);
+  background: var(--paper);
+  padding-right: 4px;
+  z-index: 1;
+}
+
+/* names sit on two rows, turn about, so neighbours never touch */
+.zoneLow .zoneName {
+  top: 15px;
+}
+
+.zoneTop .zoneName {
+  color: var(--pen);
+}
+
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.row {
+  height: 47px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.mark {
+  flex: none;
+}
+
+.who {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.name {
+  font-size: 21px;
+  line-height: 1;
+  font-stretch: 92%;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.maker {
+  font-size: 12px;
+  line-height: 1;
+  font-stretch: 70%;
+  font-weight: 650;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.lane {
+  position: relative;
+  display: block;
+  height: 47px;
+  background-image: linear-gradient(to right, var(--rule) 1px, transparent 1px);
+  background-size: 10% 100%;
+}
+
+.bar {
+  position: absolute;
+  left: 0;
+  top: 16px;
+  height: 15px;
+  background: var(--ink);
+}
+
+.tick {
+  position: absolute;
+  top: 35px;
+  width: 2px;
+  height: 7px;
+  margin-left: -1px;
+  background: var(--ink-2);
+}
+
+.panel {
+  position: absolute;
+  top: 2px;
+  margin-left: -7px;
+  overflow: visible;
+}
+
+.panel path {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.score {
+  font-size: 34px;
+  line-height: 1;
+  font-stretch: 64%;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.cells {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  column-gap: 6px;
+  align-items: center;
+}
+
+.cellHead {
+  display: flex;
+  justify-content: center;
+}
+
+.cell {
+  position: relative;
+  padding: 5px 0 4px;
+  font-family: var(--font-data);
+  font-size: 15px;
+  line-height: 1;
+  text-align: center;
+  color: var(--ink-3);
+}
+
+.cellOn {
+  color: var(--ink);
+  background: var(--hl);
+  border-radius: var(--r-1);
+}
+
+/* ---------------------------------------------------------------- how it works */
+
+.howGrid {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  column-gap: 44px;
+  align-items: start;
+}
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: start;
+  padding: 20px 0;
+  border-top: 1px solid var(--rule-2);
+}
+
+.step:last-child {
+  border-bottom: 1px solid var(--rule-2);
+}
+
+.stepNo {
+  font-size: 52px;
+  line-height: 0.86;
+  font-stretch: 64%;
+  font-weight: 700;
+}
+
+.behaviours {
+  display: grid;
+  row-gap: 9px;
+  padding: 22px 0 0 56px;
+  font-size: 19px;
+}
+
+.stepTitle {
+  font-size: 23px;
+  line-height: 1.16;
+  font-stretch: 88%;
+  font-weight: 700;
+}
+
+.demo {
+  border: 1px solid var(--rule-2);
+  border-radius: var(--r-3);
+}
+
+.asked {
+  padding: 22px 26px 24px;
+  font-size: 27px;
+  line-height: 1.2;
+  font-stretch: 90%;
+  font-weight: 700;
+  border-bottom: 1px solid var(--rule-2);
+}
+
+.askedLabel,
+.sideLabel,
+.addsLabel,
+.totalLabel {
+  display: block;
+  font-size: 13px;
+  line-height: 1;
+  font-stretch: 70%;
+  font-weight: 650;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.askedLabel {
+  margin-bottom: 10px;
+}
+
+.sides {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.side {
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  row-gap: 14px;
+  padding: 22px 26px 24px;
+}
+
+.side + .side {
+  border-left: 1px solid var(--rule-2);
+}
+
+.sideLabel {
+  color: var(--ink);
+}
+
+.answer {
+  font-size: 21px;
+  line-height: 1.5;
+}
+
+.hit {
+  padding: 2px 1px;
+  color: inherit;
+  background: var(--hl);
+  border-radius: var(--r-1);
+}
+
+.adds {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  font-size: 18px;
+}
+
+.addsLabel {
+  flex-basis: 100%;
+}
+
+.nothing {
+  color: var(--ink-2);
+}
+
+.total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+}
+
+.totalLabel {
+  flex-basis: 100%;
+  margin-bottom: 4px;
+}
+
+.totalValue {
+  font-size: 66px;
+  line-height: 0.9;
+  font-stretch: 64%;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------- the checks */
+
+.checkRows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 2px solid var(--ink);
+}
+
+.checkRow {
+  display: grid;
+  grid-template-columns: 40px 330px minmax(0, 1fr) 186px;
+  column-gap: 20px;
+  align-items: center;
+  min-height: 84px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule-2);
+}
+
+.checkNo {
+  font-family: var(--font-data);
+  font-size: 16px;
+  color: var(--ink-3);
+}
+
+.checkQ {
+  font-size: 23px;
+  line-height: 1.14;
+  font-stretch: 88%;
+  font-weight: 700;
+}
+
+.checkLine {
+  font-size: 19px;
+  line-height: 1.36;
+  color: var(--ink-2);
+}
+
+.checkStamp {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* a long title: her note goes under it, beside the sentence */
+.checks .pen {
+  top: 104px;
+}

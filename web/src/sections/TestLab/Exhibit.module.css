@@ -1,0 +1,194 @@
+.exhibit {
+  position: relative;
+}
+
+.list {
+  display: grid;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  column-gap: 12px;
+  padding: 16px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.item:first-child {
+  padding-top: 2px;
+  border-top: 0;
+}
+
+.item:last-child {
+  padding-bottom: 2px;
+}
+
+/* a reply with no labels is one block: no request to print beside it */
+.block {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* the request's number, in the highlighter of the behaviour it probes: the same pips as on the nameplate */
+.pip {
+  --hl: var(--hl-x);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 22px;
+  border-radius: var(--r-1);
+  background: var(--hl);
+  color: var(--ink);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.body {
+  min-width: 0;
+}
+
+.request {
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.answer {
+  margin-top: 7px;
+  font-size: 1rem;
+  line-height: 1.62;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.block .answer {
+  margin-top: 0;
+}
+
+/* a caught phrase: one pass of the marker over the print */
+.hit {
+  --hl: var(--hl-x);
+  padding: 0.1em 0.12em;
+  margin: 0 -0.04em;
+  background: var(--hl);
+  color: inherit;
+  border-radius: var(--r-1);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  cursor: help;
+  -webkit-tap-highlight-color: transparent;
+  transition: box-shadow var(--t-1) var(--ease-out);
+}
+
+.hit:hover,
+.hit:focus-visible,
+.hitOn {
+  box-shadow: 0 2px 0 0 var(--ink);
+}
+
+.hit:focus-visible {
+  outline-offset: 1px;
+}
+
+.notes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 10px;
+}
+
+.note {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: var(--ink-2);
+}
+
+.quiet {
+  margin-top: 7px;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: var(--ink-3);
+}
+
+/* The callout: a label on a hairline leader, the same object as the kit's Tooltip, but placed by script
+   so that it can follow a phrase that wraps over two lines and stay inside the plate. */
+.callout {
+  position: absolute;
+  z-index: 30;
+  left: 0;
+  top: 0;
+  display: grid;
+  gap: 5px;
+  max-width: min(21rem, 100%);
+  padding: 7px 10px 6px;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: var(--r-1);
+  box-shadow: var(--shadow-float);
+  font-size: 0.75rem;
+  line-height: 1.3;
+  font-stretch: 88%;
+  letter-spacing: 0.01em;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(calc(-100% - 6px));
+  transition:
+    opacity var(--t-1) var(--ease-out),
+    transform var(--t-1) var(--ease-out),
+    visibility 0s linear var(--t-1);
+}
+
+.calloutOn {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(calc(-100% - 9px));
+  transition-delay: 0s;
+}
+
+.callout::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: var(--leader, 50%);
+  width: 1px;
+  height: 8px;
+  background: var(--ink);
+}
+
+.calloutLine {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 8px;
+  align-items: baseline;
+}
+
+.calloutKey {
+  --hl: var(--hl-x);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.45em;
+  height: 1.45em;
+  background: var(--hl);
+  color: var(--ink);
+  border-radius: var(--r-1);
+  font-weight: 750;
+  font-stretch: 84%;
+  line-height: 1;
+}
+
+.callout b {
+  font-weight: 650;
+}
+
+.calloutWhat {
+  margin-left: 0.5em;
+  font-weight: 450;
+  color: var(--on-ink-2);
+}

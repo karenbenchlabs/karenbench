@@ -1,0 +1,132 @@
+.kit {
+  min-height: 100vh;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: var(--s-5);
+  align-items: start;
+}
+
+.block {
+  min-width: 0;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-3);
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.blockName {
+  padding: 10px var(--s-4);
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink-3);
+}
+
+.blockBody {
+  display: grid;
+  gap: var(--s-4);
+  padding: var(--s-5) var(--s-4);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.col {
+  display: grid;
+  gap: var(--s-2);
+  justify-items: start;
+}
+
+.cells {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--s-3);
+  max-width: 340px;
+}
+
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-4);
+}
+
+.swatch {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+}
+
+.swatchChip {
+  width: 72px;
+  height: 44px;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-2);
+}
+
+.meters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--s-6);
+}
+
+.meterBig {
+  width: min(100%, 560px);
+}
+
+.meterSmall {
+  width: min(100%, 320px);
+}
+
+.radars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 220px));
+  gap: var(--s-5);
+}
+
+.plain {
+  padding: 8px 12px;
+  border-radius: var(--r-2);
+  box-shadow: inset 0 0 0 1px var(--rule-2);
+}
+
+.penArea {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-6);
+  padding: var(--s-4) 0;
+}
+
+.underlined {
+  position: relative;
+  display: inline-block;
+  font-size: 3rem;
+  font-stretch: 76%;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.underlined svg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.12em;
+}
+
+.coinDemo {
+  display: flex;
+}
+
+.inkBars {
+  display: grid;
+  max-width: 520px;
+  margin-top: var(--s-5);
+}

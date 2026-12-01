@@ -1,0 +1,7 @@
+.num {
+  --ch: 1;
+  display: inline-block;
+  min-width: calc(var(--ch) * 1ch);
+  font-variant-numeric: tabular-nums lining-nums;
+  white-space: nowrap;
+}

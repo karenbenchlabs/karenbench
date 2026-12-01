@@ -1,0 +1,95 @@
+.bar {
+  --hl: var(--hl-x);
+  --f: 0;
+  display: grid;
+  align-items: center;
+  min-width: 0;
+}
+
+.row {
+  grid-template-columns: minmax(0, 8.9rem) minmax(48px, 1fr) 2.6rem;
+  column-gap: 12px;
+  height: var(--axis-row, 28px);
+}
+
+.cell {
+  grid-template-columns: 1fr;
+  grid-template-areas: 'id' 'scale' 'value';
+  row-gap: 7px;
+  justify-items: start;
+}
+
+.cell .id {
+  grid-area: id;
+}
+
+.cell .scale {
+  grid-area: scale;
+  width: 100%;
+}
+
+.cell .value {
+  grid-area: value;
+  text-align: left;
+}
+
+.id {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  /* room for the slanted stroke */
+  padding-left: 2px;
+}
+
+/* The printed scale: a baseline with a tick at every quarter. */
+.scale {
+  position: relative;
+  display: block;
+  height: 14px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--rule-2);
+  background-image: linear-gradient(to right, var(--rule-2) 1px, transparent 1px);
+  background-size: 25% 5px;
+  background-position: 0 100%;
+  background-repeat: repeat-x;
+  box-shadow: inset -1px 0 0 var(--rule-2);
+}
+
+/* The stroke is as long as the scale and slides in from the left, so only transform changes.
+   Its leading edge carries an ink line: the reading. */
+.stroke {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 1px;
+  bottom: 2px;
+  background: var(--hl);
+  border-right: 2px solid var(--ink);
+  border-radius: 0 1px 1px 0;
+  mix-blend-mode: multiply;
+  transform: translateX(calc((var(--f) - 1) * 100%));
+  transition: transform var(--t-3) var(--ease-out);
+  will-change: transform;
+}
+
+.value {
+  text-align: right;
+  color: var(--ink);
+  min-height: 1.3em;
+}
+
+:global([data-tone='ink']) .scale {
+  border-bottom-color: var(--on-ink-3);
+  background-image: linear-gradient(to right, var(--on-ink-3) 1px, transparent 1px);
+  box-shadow: inset -1px 0 0 var(--on-ink-3);
+}
+
+:global([data-tone='ink']) .stroke {
+  mix-blend-mode: normal;
+  border-right-color: var(--on-ink);
+}
+
+:global([data-tone='ink']) .value {
+  color: var(--on-ink);
+}

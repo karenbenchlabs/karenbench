@@ -1,0 +1,70 @@
+.tally {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'label label'
+    'marks count';
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 5px;
+  min-width: 0;
+}
+
+.label {
+  grid-area: label;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  font-stretch: 94%;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+/* one stroke a source, bundled in fives */
+.marks {
+  grid-area: marks;
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  height: 11px;
+  min-width: 0;
+  max-width: 13.5rem;
+}
+
+.mark {
+  --i: 0;
+  flex: 1 1 0;
+  min-width: 2px;
+  max-width: 6px;
+  background: var(--ink);
+  border-radius: 0.5px;
+  opacity: 0.14;
+}
+
+.last {
+  margin-right: 4px;
+}
+
+/* a source that names it: inked, one after another, once the tally is on screen */
+.inked .on {
+  opacity: 1;
+  transition: opacity 180ms var(--ease-out) calc(var(--i) * 16ms);
+}
+
+.count {
+  grid-area: count;
+  font-size: 0.75rem;
+  line-height: 1;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+.n {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inked .on {
+    transition: none;
+  }
+}

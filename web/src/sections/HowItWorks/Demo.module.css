@@ -1,0 +1,357 @@
+.plate {
+  --pad: 16px;
+  min-width: 0;
+}
+
+.counter {
+  color: var(--ink-2);
+  font-size: 0.75rem;
+}
+
+/* The plate has three zones, one for each step: the request, the two answers, the sum. */
+.zone {
+  min-width: 0;
+  padding: var(--pad);
+}
+
+.zone + .zone {
+  border-top: 1px solid var(--rule);
+}
+
+.zoneHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 20px;
+  margin-bottom: 14px;
+  color: var(--ink);
+}
+
+/* the step this zone belongs to: the same numeral as beside the plate */
+.zoneNum {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: var(--r-1);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.hint {
+  font-size: 0.875rem;
+  line-height: 1.3;
+  color: var(--ink-2);
+}
+
+/* 1: the requests, each in the highlighter of the behaviour it looks for */
+.pips {
+  --n: 10;
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: 3px;
+}
+
+.pips > .pipWrap {
+  display: flex;
+  min-width: 0;
+}
+
+.pip {
+  --hl: var(--hl-x);
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: 44px;
+  background: var(--hl);
+  border-radius: var(--r-1);
+  color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform var(--t-1) var(--ease-out),
+    box-shadow var(--t-1) var(--ease-out);
+}
+
+.pip:hover,
+.pip:focus-visible {
+  transform: translateY(-2px);
+}
+
+.pipNum {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+/* the one on show: ruled in ink, with a pointer down to its words */
+.pipOn {
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+.pipOn .pipNum {
+  font-weight: 700;
+}
+
+.pipOn::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 3px);
+  width: 9px;
+  height: 5px;
+  background: var(--ink);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform: translateX(-50%);
+}
+
+/* Everything that changes with the request is stacked in one cell, so the plate keeps the height of the
+   longest one and nothing below it moves. */
+.stack {
+  display: grid;
+  min-width: 0;
+}
+
+.stack > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.layer {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--t-1) var(--ease-out),
+    visibility 0s linear var(--t-1);
+}
+
+.layerOn {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity var(--t-2) var(--ease-out) 70ms,
+    visibility 0s;
+}
+
+.question {
+  margin-top: 22px;
+}
+
+.asked {
+  max-width: 44rem;
+  font-size: clamp(1.1875rem, 1.05rem + 0.75vw, 1.5rem);
+  line-height: 1.26;
+  font-stretch: 90%;
+  font-weight: 650;
+  letter-spacing: -0.006em;
+  text-wrap: pretty;
+}
+
+.why {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 10px;
+  margin-top: 14px;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.whyLabel {
+  color: var(--ink-3);
+  font-size: 0.6875rem;
+}
+
+.whyText {
+  min-width: 0;
+}
+
+/* 2: the two answers */
+.read {
+  padding: 0;
+}
+
+.read .zoneHead {
+  margin: 0;
+  padding: 12px var(--pad);
+  border-bottom: 1px solid var(--rule);
+}
+
+/* A specimen: its name, then its answer to every request, all in one cell, the one on show visible.
+   On a phone an answer is followed at once by what it adds, and the cell keeps the height of the longest. */
+.pair {
+  display: grid;
+}
+
+.voice {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  min-width: 0;
+  padding: var(--pad);
+}
+
+.answer {
+  grid-area: 2 / 1;
+  min-width: 0;
+}
+
+.voice + .voice {
+  border-top: 1px solid var(--rule);
+}
+
+.voiceHead {
+  position: relative;
+  display: grid;
+  gap: 5px;
+  align-content: start;
+  min-height: 34px;
+  margin-bottom: 12px;
+}
+
+.voiceLabel {
+  color: var(--ink);
+}
+
+.voiceWho {
+  color: var(--ink-3);
+  font-size: 0.75rem;
+}
+
+/* in the white beside her name */
+.pen {
+  position: absolute;
+  right: 6px;
+  top: -2px;
+  white-space: nowrap;
+}
+
+.none {
+  color: var(--ink-3);
+}
+
+/* what this one answer adds */
+.readout {
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+}
+
+.adds {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--ink-3);
+}
+
+.adds :global(.t-label) {
+  font-size: 0.6875rem;
+}
+
+.addsValue {
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.caught {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 7px 14px;
+  margin: 10px 0 0;
+}
+
+.caughtRow {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: baseline;
+}
+
+.caughtLabels {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.nothing {
+  margin-top: 10px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+/* 3: the sum */
+.sum .zoneHead {
+  margin-bottom: 16px;
+}
+
+/* Side by side the two specimens share their rows: the names, the answers, what each answer adds.
+   So the two readouts stand on one line however long either answer is, and stay there. */
+@media (min-width: 680px) {
+  .pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto 1fr auto;
+  }
+
+  .voice {
+    grid-row: 1 / span 3;
+    grid-template-rows: subgrid;
+  }
+
+  .answer {
+    grid-area: 2 / 1 / span 2 / auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: subgrid;
+  }
+
+  .voice + .voice {
+    border-top: 0;
+    border-left: 1px solid var(--rule);
+  }
+}
+
+@media (min-width: 720px) {
+  .plate {
+    --pad: 24px;
+  }
+
+  .pips {
+    gap: 4px;
+  }
+
+  .pip {
+    height: 40px;
+  }
+
+  .question {
+    margin-top: 24px;
+  }
+}
+
+/* beside the steps the numerals are already there, on the same lines */
+@media (min-width: 1100px) {
+  .zoneNum {
+    display: none;
+  }
+
+  .read .zoneHead {
+    padding-block: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layer,
+  .layerOn {
+    transition: none;
+  }
+}

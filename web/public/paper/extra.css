@@ -1,0 +1,56 @@
+/* Additions for the version 2 paper: the source count table, request tables, the rubric, the checks, maker marks. */
+.bar-link { white-space: nowrap; }
+
+.mk { width: 18px; height: 18px; flex: none; vertical-align: -3px; margin-right: 6px; }
+.mk-none { display: inline-block; border-radius: 50%; background: #e3e4e8; }
+.tbl-board .c-model { display: flex; align-items: center; gap: 4px; border-bottom: 0; }
+.tbl-board tr.rowbtn > td { border-bottom: 1px solid #e6e7ea; }
+.tbl-board .c-num, .tbl-small .c-num, .tbl-tally .c-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tbl-board th.c-num { text-align: right; }
+
+.tbl-tally td { vertical-align: middle; border-bottom: 1px solid #e6e7ea; padding-top: 5px; padding-bottom: 5px; }
+.tbl-tally .c-num { width: 2.4em; font-weight: 600; }
+.tbl-tally .c-bar { width: 30%; min-width: 70px; }
+.tbl-tally .c-bar i { display: block; height: 11px; background: var(--ink); }
+.tbl-tally .out { color: var(--faint); font-style: italic; font-size: .92em; white-space: nowrap; }
+.tbl-tally tr:has(.out) .c-bar i { background: #b9bcc4; }
+.pen-tally { top: 470px; transform: rotate(4deg); }
+
+.tbl-items td, .tbl-items th { border-bottom: 1px solid #e6e7ea; }
+.tbl-items .c-n { width: 2.6em; color: var(--faint); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tbl-items .why { color: #44464d; font-size: .93em; width: 36%; }
+.signs { margin: 0; padding-left: 1.1em; }
+.signs li { margin: 0 0 2px; }
+.tbl-signs td, .tbl-signs th, .tbl-rubric td, .tbl-rubric th, .tbl-kin td, .tbl-kin th { border-bottom: 1px solid #e6e7ea; }
+.tbl-signs td:nth-child(2), .tbl-rubric td:nth-child(2), .tbl-axes td:nth-child(2), .tbl-kin td:nth-child(2) { white-space: nowrap; font-weight: 600; }
+
+.rules { margin: 0 0 14px; padding-left: 1.3em; }
+.rules li { margin: 0 0 5px; }
+.judge-prompt { max-height: 420px; margin-top: 12px; }
+.exhibit { margin: 6px 0 16px; }
+
+.vbox { border-left: 3px solid var(--ink); padding: 2px 0 2px 16px; margin: 4px 0 18px; }
+.vbox p { margin: 0 0 10px; text-align: left; }
+.tbl-small { width: auto; min-width: 60%; margin: 8px 0 6px; font-size: .9em; }
+.tbl-small td, .tbl-small th { border-bottom: 1px solid #e6e7ea; padding: 5px 10px 5px 0; }
+.tbl-small tbody tr:last-child > * { border-bottom: 1px solid var(--ink); }
+.soon-line { font-style: italic; color: var(--faint); }
+.srcs { text-align: left !important; font-size: .93em; }
+
+@media (max-width: 900px) {
+  .tbl-axes thead th:last-child { display: table-cell; }
+  .pen-tally { top: auto; }
+  .tbl-items .why { width: auto; }
+  .tbl-tally .c-bar { width: 22%; min-width: 44px; }
+  .tbl-signs td:nth-child(2), .tbl-rubric td:nth-child(2), .tbl-axes td:nth-child(2) { white-space: normal; }
+  .bar-link { display: inline; font-size: 13px; }
+}
+@media (max-width: 560px) {
+  .tbl-items .why { display: none; }
+  .tbl-items thead th:last-child { display: none; }
+  .tbl-rubric td:nth-child(3), .tbl-rubric th:nth-child(3) { display: none; }
+  .bar-link { display: none; }
+}
+@media print {
+  .exhibit[open] .judge-prompt { max-height: none; }
+}

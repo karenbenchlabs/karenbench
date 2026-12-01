@@ -1,0 +1,81 @@
+.note {
+  --tilt: -4deg;
+  --delay: 0ms;
+  display: inline-block;
+  font-family: var(--font-pen);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: 0.01em;
+  color: var(--pen);
+  transform: rotate(var(--tilt));
+  transform-origin: 0 50%;
+  pointer-events: none;
+  user-select: none;
+  white-space: pre-line;
+  animation: written 360ms var(--ease-out) var(--delay) both;
+}
+
+.sm {
+  font-size: 1.375rem;
+}
+
+.md {
+  font-size: 1.75rem;
+}
+
+.lg {
+  font-size: 2.25rem;
+}
+
+@keyframes written {
+  from {
+    opacity: 0;
+    transform: rotate(calc(var(--tilt) - 1.5deg)) translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: rotate(var(--tilt));
+  }
+}
+
+.squiggle {
+  --delay: 0ms;
+  display: block;
+  width: 100%;
+  height: 0.16em;
+  min-height: 7px;
+  color: var(--pen);
+  overflow: visible;
+  pointer-events: none;
+  /* drawn left to right, once */
+  clip-path: inset(-50% 100% -50% 0);
+  animation: draw 520ms var(--ease-in-out) var(--delay) forwards;
+}
+
+.squiggle path {
+  stroke-width: max(2.5px, 0.055em);
+}
+
+@keyframes draw {
+  to {
+    clip-path: inset(-50% -2% -50% 0);
+  }
+}
+
+.stars {
+  display: block;
+  color: var(--pen);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .note {
+    animation: none;
+  }
+
+  .squiggle {
+    animation: none;
+    clip-path: none;
+  }
+}

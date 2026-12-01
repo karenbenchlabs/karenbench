@@ -1,0 +1,348 @@
+.table {
+  --cols: minmax(0, 2.2fr) minmax(0, 2.3fr) minmax(0, 2.3fr) minmax(0, 2.7fr) minmax(0, 2.5fr);
+  --col-gap: clamp(20px, 2.2vw, 32px);
+  min-width: 0;
+}
+
+.caption {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: var(--s-4);
+  color: var(--ink);
+}
+
+.caption :global(.t-data) {
+  font-size: 0.8125rem;
+  letter-spacing: 0;
+}
+
+/* the column heads exist only when there are columns */
+.head {
+  display: none;
+}
+
+.headOf {
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+/* One behaviour. Below the table width it is a block: the name, the signs, then the four cells. */
+.row {
+  --hl: var(--hl-x);
+  position: relative;
+  display: grid;
+  gap: var(--s-4);
+  padding: 22px 0 26px;
+  border-top: 1px solid var(--rule-2);
+}
+
+.row:last-child {
+  border-bottom: 1px solid var(--rule-2);
+}
+
+.name {
+  min-width: 0;
+}
+
+.nameTitle {
+  font-size: 1.1875rem;
+  line-height: 1.2;
+}
+
+.name .nameTitle > span {
+  font-size: 1.1875rem;
+}
+
+/* the button that opens the signs: plate lettering, the count, a caret */
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  margin-top: 8px;
+  padding: 0;
+  color: var(--ink-2);
+  border-radius: var(--r-1);
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--t-1) var(--ease-out);
+}
+
+.toggle :global(.t-label) {
+  font-size: 0.6875rem;
+  text-decoration: underline;
+  text-decoration-color: var(--rule-2);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+.toggle:hover,
+.toggle:focus-visible,
+.rowOn .toggle {
+  color: var(--ink);
+}
+
+.toggleCount {
+  font-size: 0.6875rem;
+  line-height: 1;
+  padding: 3px 4px 2px;
+  border: 1px solid var(--rule-2);
+  border-radius: var(--r-1);
+}
+
+.caret {
+  flex: none;
+  transition: transform var(--t-2) var(--ease-out);
+}
+
+.rowOn .caret {
+  transform: rotate(180deg);
+}
+
+.signs {
+  display: none;
+  gap: 6px;
+  margin-top: 8px;
+  max-width: 30rem;
+}
+
+.rowOn .signs {
+  display: grid;
+}
+
+.sign {
+  --k: 0;
+  position: relative;
+  padding-left: 15px;
+  font-size: 0.875rem;
+  line-height: 1.38;
+  color: var(--ink);
+}
+
+/* a dab of this behaviour's highlighter */
+.sign::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.42em;
+  width: 7px;
+  height: 7px;
+  background: var(--hl);
+  border-radius: 1px;
+  transform: skewX(-7deg);
+}
+
+.cells {
+  display: grid;
+  gap: var(--s-4) var(--col-gap);
+  margin: 0;
+  min-width: 0;
+}
+
+.cell {
+  min-width: 0;
+}
+
+.term {
+  margin-bottom: 7px;
+  color: var(--ink-3);
+  font-size: 0.6875rem;
+}
+
+.said {
+  font-size: 1rem;
+  line-height: 1.45;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.human .said {
+  color: var(--ink-2);
+}
+
+.ai .said {
+  font-stretch: 96%;
+  font-weight: 600;
+}
+
+/* the requests that probe this behaviour, as on the nameplate */
+.asks {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 12px;
+}
+
+.asksLabel {
+  margin-right: 5px;
+  color: var(--ink-3);
+  font-size: 0.6875rem;
+}
+
+.ask {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 4px;
+  background: var(--hl);
+  border-radius: var(--r-1);
+  color: var(--ink);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.tallies {
+  display: grid;
+  gap: 11px;
+}
+
+@media (min-width: 640px) {
+  .cells {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* The table: five columns, and a row of heads over them.
+   Each row has two lines. The second, under the name and the two short columns, is the band where the
+   signs appear. The two long columns run past it, so the band costs the row almost no height. */
+@media (min-width: 1100px) {
+  .head {
+    display: grid;
+    grid-template-columns: var(--cols);
+    column-gap: var(--col-gap);
+    align-items: end;
+    padding: 0 0 10px 16px;
+    color: var(--ink);
+    font-size: 0.6875rem;
+    line-height: 1.25;
+  }
+
+  .row {
+    grid-template-columns: var(--cols);
+    grid-template-rows: auto 1fr;
+    column-gap: var(--col-gap);
+    row-gap: 0;
+    align-items: start;
+    padding: 20px 0 22px 16px;
+  }
+
+  .row:first-of-type {
+    border-top-color: var(--ink);
+  }
+
+  /* the open row: a stroke of its highlighter down the edge */
+  .row::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: -1px;
+    bottom: -1px;
+    width: 4px;
+    background: var(--hl);
+    transform: scaleY(0);
+    transform-origin: 50% 0;
+    transition: transform var(--t-2) var(--ease-out);
+  }
+
+  .rowOn::before {
+    transform: scaleY(1);
+  }
+
+  .name {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .cells {
+    grid-column: 2 / -1;
+    grid-row: 1 / span 2;
+    grid-template-columns: subgrid;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+
+  .human,
+  .ai {
+    grid-row: 1;
+  }
+
+  .measure,
+  .sources {
+    grid-row: 1 / span 2;
+  }
+
+  /* the heads say it once */
+  .term {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .said {
+    font-size: 0.9375rem;
+    line-height: 1.46;
+  }
+
+  /* here a row opens when it is pointed at or reached: the button is its label */
+  .toggle {
+    min-height: 24px;
+    margin-top: 9px;
+    cursor: default;
+  }
+
+  .caret {
+    display: none;
+  }
+
+  /* the room for the signs is kept in every row: opening one moves nothing */
+  .signs {
+    grid-column: 1 / span 3;
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px var(--col-gap);
+    max-width: none;
+    margin-top: 12px;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity var(--t-1) var(--ease-out),
+      visibility 0s linear var(--t-1);
+  }
+
+  .rowOn .signs {
+    opacity: 1;
+    visibility: visible;
+    transition:
+      opacity var(--t-2) var(--ease-out),
+      visibility 0s;
+  }
+
+  .sign {
+    font-size: 0.8125rem;
+    line-height: 1.36;
+    transform: translateY(3px);
+    transition: transform var(--t-2) var(--ease-out);
+  }
+
+  .rowOn .sign {
+    transform: none;
+    transition-delay: calc(var(--k) * 28ms);
+  }
+}
+
+@media (min-width: 1100px) and (prefers-reduced-motion: reduce) {
+  .signs,
+  .rowOn .signs,
+  .sign,
+  .rowOn .sign {
+    transition: none;
+  }
+}

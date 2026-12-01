@@ -1,0 +1,103 @@
+/* KarenBench tokens. The contract is DESIGN.md: three layers (print, highlighter, pen) and nothing else. */
+
+:root {
+  /* Print */
+  --ink: #141417;
+  --ink-2: #44464d;
+  --ink-3: #676971;
+  --paper: #ffffff;
+  --bench: #eef0ed;
+  --bench-2: #e1e4df;
+  --dial: #f7f8f5;
+  --rule: rgba(20, 20, 23, 0.14);
+  --rule-2: rgba(20, 20, 23, 0.34);
+
+  /* On the ink band */
+  --on-ink: #ffffff;
+  --on-ink-2: rgba(255, 255, 255, 0.68);
+  --on-ink-3: rgba(255, 255, 255, 0.46);
+  --on-ink-rule: rgba(255, 255, 255, 0.16);
+  --ink-raised: #1f1f24;
+
+  /* Pen */
+  --pen: #e5177b;
+
+  /* Live data: the pilot lamp. Only ever a dot. */
+  --lamp: #ffab1a;
+
+  /* Highlighter: the five behaviours. Data only. */
+  --hl-k: #ffe66b;
+  --hl-a: #ffa8d2;
+  --hl-r: #ffbe7a;
+  --hl-e: #bdeb94;
+  --hl-n: #a6d8ff;
+  --hl-x: #d9dcd6;
+
+  /* Type */
+  --font-sans: 'Archivo Variable', 'Archivo', 'Arial Narrow', Arial, sans-serif;
+  --font-data: 'Chivo Mono Variable', 'Chivo Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --font-notation: 'STIX Two Text', Georgia, 'Times New Roman', serif;
+  --font-pen: 'Reenie Beanie', 'Segoe Print', 'Bradley Hand', cursive;
+
+  --w-dial: 62;      /* lettering on an arc */
+  --w-label: 70;     /* plate lettering */
+  --w-display: 76;   /* the headline */
+  --w-title: 80;     /* section titles */
+  --w-sub: 88;       /* titles inside a section */
+  --w-text: 100;     /* reading text */
+
+  /* Space: 4 px scale */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+  --s-10: 128px;
+
+  /* Layout */
+  --page-max: 1280px;
+  --page-margin: clamp(20px, 5vw, 80px);
+  --gutter: 16px;
+  --section-pad: clamp(56px, 8vw, 120px);
+  --header-h: 56px;
+
+  /* Radius: plates are cut, not moulded */
+  --r-1: 2px;
+  --r-2: 4px;
+  --r-3: 8px;
+  --r-pill: 999px;
+
+  /* Shadow: only things that float, and the one object on the page */
+  --shadow-float: 0 12px 32px -14px rgba(20, 20, 23, 0.4), 0 2px 6px -2px rgba(20, 20, 23, 0.12);
+  --shadow-object: 0 1px 0 rgba(20, 20, 23, 0.04), 0 30px 60px -42px rgba(20, 20, 23, 0.45);
+
+  /* Motion */
+  --t-1: 120ms;
+  --t-2: 220ms;
+  --t-3: 420ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.6, 0, 0.3, 1);
+
+  /* Focus */
+  --focus: 2px solid var(--ink);
+  --focus-offset: 3px;
+}
+
+@media (min-width: 720px) {
+  :root {
+    --gutter: 24px;
+    --header-h: 64px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --t-1: 0ms;
+    --t-2: 0ms;
+    --t-3: 0ms;
+  }
+}

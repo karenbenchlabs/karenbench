@@ -1,0 +1,331 @@
+/* One model on the shared 0 to 100 scale. Positions are percentages of the lane, so a lane is exact at any width. */
+.lane {
+  grid-area: lane;
+  position: relative;
+  display: block;
+  align-self: stretch;
+  min-width: 0;
+  min-height: 48px;
+}
+
+/* where each class starts, ruled down the whole table */
+.grid,
+.tolerance {
+  position: absolute;
+  inset: 0;
+}
+
+.grid i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--rule);
+}
+
+/* One run moves this far. The table sets where and how wide (--tol-x, --tol-w); every lane draws its piece. */
+.tolerance {
+  background: rgba(20, 20, 23, 0.07);
+  transform-origin: 0 50%;
+  transform: translateX(calc(var(--tol-x, 0) * 1%)) scaleX(var(--tol-w, 0));
+  transition: transform var(--t-2) var(--ease-out);
+}
+
+.inner {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 48px;
+  margin-top: -24px;
+}
+
+/* the judge panel: a hollow pointer above the strokes */
+.panel {
+  position: absolute;
+  top: 0;
+  margin-left: -5.5px;
+  overflow: visible;
+}
+
+.panel path,
+.keyPanel path {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+
+/* the behaviours, end to end */
+.strokes {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 10px;
+  height: 14px;
+  /* a slot slid to the right must not widen the page */
+  overflow: hidden;
+  overflow: clip;
+}
+
+/* A slot is as wide as the lane and only ever slides, so sorting by a behaviour can move its stroke
+   to the zero of the scale by transform alone. */
+.slot {
+  position: absolute;
+  inset: 0;
+  transform: translateX(calc(var(--x, 0) * 1%));
+  transition:
+    transform var(--t-3) var(--ease-in-out),
+    opacity var(--t-2) var(--ease-out);
+}
+
+.slotDim {
+  opacity: 0.3;
+}
+
+.stroke {
+  --hl: var(--hl-x);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: max(0px, calc(var(--w, 0) * 100% - 1px));
+  height: 100%;
+  overflow: hidden;
+  background: var(--hl);
+  border-radius: 1px;
+  mix-blend-mode: multiply;
+  color: var(--ink);
+  font-size: 0.625rem;
+  font-stretch: 84%;
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.baseline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 25px;
+  height: 1px;
+  background: var(--rule-2);
+}
+
+/* the solid mark: the mean */
+.mean {
+  position: absolute;
+  top: 8px;
+  width: 3px;
+  height: 20px;
+  margin-left: -1.5px;
+  background: var(--ink);
+  border-radius: 1px;
+}
+
+/* every run, under the line */
+.runs i {
+  --row: 0;
+  position: absolute;
+  top: calc(29px + var(--row) * 7px);
+  width: 2px;
+  height: 5px;
+  margin-left: -1px;
+  background: var(--ink);
+}
+
+/* The head of the scale */
+.scale {
+  grid-area: scale;
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+
+.names {
+  position: relative;
+  display: block;
+  height: 31px;
+}
+
+.name {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 0.625rem;
+  line-height: 12px;
+  font-stretch: 62%;
+  font-weight: 700;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  transition: color var(--t-2) var(--ease-out);
+}
+
+.nameText {
+  display: block;
+}
+
+.nameHigh {
+  top: 0;
+}
+
+.nameLow {
+  top: 14px;
+}
+
+/* the leader from a name to its class */
+.name::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 1px);
+  width: 1px;
+  background: var(--rule-2);
+}
+
+.nameHigh::after {
+  height: 20px;
+}
+
+.nameLow::after {
+  height: 6px;
+}
+
+.nameFirst {
+  left: 0;
+  transform: none;
+}
+
+.nameFirst::after {
+  left: 4px;
+}
+
+.nameLast {
+  right: 0;
+  transform: none;
+}
+
+.nameLast::after {
+  left: auto;
+  right: 4px;
+}
+
+.nameOn {
+  color: var(--ink);
+}
+
+.nameRed {
+  color: var(--pen);
+}
+
+.band {
+  position: relative;
+  display: block;
+  height: 5px;
+  margin-top: 3px;
+}
+
+.band i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  padding: 0 1px;
+  background: var(--ink) content-box;
+  opacity: 0.16;
+  transition: opacity var(--t-2) var(--ease-out);
+}
+
+.band .bandOn {
+  opacity: 1;
+}
+
+/* the red line: hatched, as on the meter */
+.band .bandRed {
+  opacity: 1;
+  background: repeating-linear-gradient(128deg, var(--pen) 0 1.6px, transparent 1.6px 3.4px) content-box;
+}
+
+.band .bandRed.bandOn {
+  background: var(--pen) content-box;
+}
+
+.ticks {
+  display: block;
+  width: 100%;
+  height: 7px;
+  margin-top: 2px;
+  overflow: visible;
+}
+
+.ticks path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  shape-rendering: crispEdges;
+}
+
+.tickMinor {
+  opacity: 0.5;
+}
+
+.nums {
+  position: relative;
+  display: block;
+  height: 13px;
+  margin-top: 3px;
+  font-size: 0.6875rem;
+  line-height: 13px;
+  color: var(--ink-2);
+}
+
+.nums span {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+}
+
+/* The key */
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+}
+
+.keyItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.6875rem;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.keyMean {
+  width: 3px;
+  height: 13px;
+  margin: 0 3px;
+  background: var(--ink);
+  border-radius: 1px;
+}
+
+.keyRun {
+  width: 2px;
+  height: 6px;
+  margin: 0 3.5px;
+  background: var(--ink);
+}
+
+.keyPanel {
+  flex: none;
+  margin: 0 -0.5px;
+  overflow: visible;
+}
+
+@container board (min-width: 620px) {
+  .key {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 7px;
+  }
+}

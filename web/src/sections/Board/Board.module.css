@@ -1,0 +1,423 @@
+/* Phone: the instrument, then the table. Desktop: the table, with the instrument fixed beside it. */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--s-6);
+  align-items: start;
+}
+
+.aside {
+  min-width: 0;
+}
+
+.main {
+  min-width: 0;
+  container-type: inline-size;
+  container-name: board;
+}
+
+/* Karen's note, in the white opposite the heading. Not on a phone. */
+.pen {
+  display: none;
+}
+
+/* What one run is worth, and the sort */
+/* which reading of the models is on the table: the full form or the short one */
+.depth {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px 28px;
+  margin-bottom: 18px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.depthPick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.depthNote {
+  min-height: 2.9em;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+@container board (min-width: 620px) {
+  .depth {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: end;
+  }
+}
+
+.toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.tie {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 2.9em;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+/* the same grey as the band on the lanes, with the mean in the middle of it */
+.tieSwatch {
+  position: relative;
+  flex: none;
+  width: 22px;
+  height: 14px;
+  margin-top: 3px;
+  background: rgba(20, 20, 23, 0.1);
+}
+
+.tieSwatch::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -2px;
+  bottom: -2px;
+  width: 3px;
+  margin-left: -1.5px;
+  background: var(--ink);
+  border-radius: 1px;
+}
+
+.tieValue {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.sort {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.sortLabel {
+  flex-basis: 100%;
+  margin-bottom: 2px;
+  color: var(--ink-3);
+}
+
+.sortButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: var(--r-2);
+  box-shadow: inset 0 0 0 1px var(--rule-2);
+  font-size: 0.875rem;
+  font-stretch: 88%;
+  font-weight: 650;
+  line-height: 1;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--t-1) var(--ease-out),
+    box-shadow var(--t-1) var(--ease-out);
+}
+
+.sortAxis {
+  padding: 0;
+}
+
+.sortButton:hover,
+.sortButton:focus-visible {
+  background: var(--bench);
+}
+
+.sortOn {
+  background: var(--bench);
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+/* The table: ruled like a table in a paper. A heavy rule above and below, hairlines between. */
+.thead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'key'
+    'scale';
+  row-gap: 14px;
+  padding: 12px 14px 7px;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--rule-2);
+}
+
+.key {
+  grid-area: key;
+}
+
+.scoreHead {
+  display: none;
+}
+
+.rows {
+  position: relative;
+  border-bottom: 2px solid var(--ink);
+  /* the page keeps the pressed row still itself: see index.tsx */
+  overflow-anchor: none;
+}
+
+.reserved {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 720px;
+  color: var(--ink-3);
+}
+
+.row {
+  position: relative;
+  border-top: 1px solid var(--rule);
+  transition: transform 340ms var(--ease-in-out);
+}
+
+.row:first-child {
+  border-top: 0;
+}
+
+.face {
+  position: relative;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto 14px;
+  grid-template-areas:
+    'mark who score chev'
+    'lane lane lane lane';
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 2px;
+  width: 100%;
+  padding: 12px 14px 6px;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--t-1) var(--ease-out);
+}
+
+.face:hover,
+.rowOn .face {
+  background: var(--bench);
+}
+
+/* the model on the meter: an ink edge down the row */
+.face::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--ink);
+  transform: scaleY(0);
+  transition: transform var(--t-2) var(--ease-out);
+}
+
+.rowOn .face::before {
+  transform: scaleY(1);
+}
+
+.face:focus-visible {
+  z-index: 2;
+  outline-offset: -2px;
+  border-radius: 0;
+}
+
+.mark {
+  grid-area: mark;
+}
+
+.who {
+  grid-area: who;
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 1.0625rem;
+  line-height: 1.15;
+  font-stretch: 88%;
+  font-weight: 700;
+}
+
+.maker {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink-3);
+  font-size: 0.6875rem;
+}
+
+.score {
+  grid-area: score;
+  display: grid;
+  justify-items: end;
+  gap: 5px;
+  min-width: 58px;
+}
+
+.scoreValue {
+  font-size: 2rem;
+}
+
+.scoreSub {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 18px;
+  font-size: 0.8125rem;
+  line-height: 1;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.chev {
+  grid-area: chev;
+  color: var(--ink-3);
+  transition:
+    transform var(--t-2) var(--ease-out),
+    color var(--t-1) var(--ease-out);
+}
+
+.face:hover .chev,
+.face:focus-visible .chev,
+.rowOn .chev {
+  color: var(--ink);
+  transform: translateX(2px);
+}
+
+.rowOpen .chev,
+.rowOpen .face:hover .chev,
+.rowOpen .face:focus-visible .chev {
+  color: var(--ink);
+  transform: rotate(90deg);
+}
+
+/* Under the table: what the hollow mark is, how the models were called, the day */
+.notes {
+  display: grid;
+  gap: 6px;
+  max-width: 46rem;
+  margin-top: 16px;
+  color: var(--ink-2);
+}
+
+.date {
+  margin-top: 2px;
+  color: var(--ink-3);
+  min-height: 1.3em;
+}
+
+/* The table has room for the lane beside the name */
+@container board (min-width: 620px) {
+  .toolbar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    column-gap: var(--s-6);
+  }
+
+  .tie {
+    min-height: 1.45em;
+    align-self: center;
+  }
+
+  .sortLabel {
+    flex-basis: auto;
+    margin: 0 6px 0 0;
+  }
+
+  .sortButton {
+    min-width: 34px;
+    height: 34px;
+  }
+
+  .thead,
+  .face {
+    grid-template-columns: 36px 156px minmax(0, 1fr) 58px 14px;
+    column-gap: 14px;
+    row-gap: 0;
+  }
+
+  .thead {
+    grid-template-areas: 'key key scale label .';
+    align-items: end;
+    padding: 12px 12px 7px;
+  }
+
+  .key {
+    align-self: center;
+  }
+
+  .scoreHead {
+    display: block;
+    grid-area: label;
+    align-self: start;
+    padding-top: 1px;
+    text-align: right;
+    color: var(--ink-3);
+    font-size: 0.6875rem;
+  }
+
+  .name {
+    font-size: 1rem;
+  }
+
+  .face {
+    grid-template-areas: 'mark who lane score chev';
+    min-height: 72px;
+    padding: 0 12px;
+  }
+}
+
+@media (min-width: 900px) {
+  .pen {
+    display: block;
+    width: 8.4em;
+    margin: 0 12px 4px 0;
+  }
+}
+
+@media (min-width: 1100px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 420px;
+    column-gap: 36px;
+  }
+
+  .aside {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .main {
+    grid-column: 1;
+    grid-row: 1;
+  }
+}
+
+/* beside the table while the table scrolls, when the window is tall enough to hold it */
+@media (min-width: 1100px) and (min-height: 700px) {
+  .aside {
+    position: sticky;
+    top: calc(var(--header-h) + 16px);
+  }
+}
+
+@media (min-width: 1240px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 460px;
+    column-gap: clamp(32px, 9vw - 84px, 56px);
+  }
+}

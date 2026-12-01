@@ -1,0 +1,323 @@
+/* Phone: the list, then the figure. From 1000 px: the list with the section's meter beside it,
+   and the figure across the full width underneath, where its 0 to 100 scale has room. */
+.grid {
+  --row-h: 62px;
+  --strip-h: 40px;
+  --list-h: calc(var(--strip-h) + 8 * var(--row-h) + 2px);
+  display: grid;
+  gap: var(--s-5);
+  min-width: 0;
+}
+
+.listPanel {
+  --panel-strip: var(--strip-h);
+  min-height: var(--list-h);
+  overflow: hidden;
+}
+
+.reserved {
+  min-width: 0;
+}
+
+/* the count, with the lamp: this is live */
+.count {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.empty {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink-2);
+}
+
+.list {
+  display: grid;
+}
+
+/* One result. Phone: two lines, the name and the number on the first. */
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  grid-template-areas:
+    'mark who score'
+    'mark meta score';
+  column-gap: 12px;
+  align-content: center;
+  align-items: center;
+  height: var(--row-h);
+  padding: 0 16px;
+  border-top: 1px solid var(--rule);
+  background: var(--paper);
+  transition: background-color var(--t-1) var(--ease-out);
+}
+
+.row:first-child {
+  border-top: 0;
+}
+
+.row:focus-visible {
+  outline-offset: -3px;
+  z-index: 1;
+}
+
+.mark {
+  grid-area: mark;
+}
+
+.who {
+  grid-area: who;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 1rem;
+  line-height: 1.25;
+  font-stretch: 92%;
+  font-weight: 620;
+}
+
+.track {
+  display: none;
+}
+
+.trackLine {
+  stroke: var(--rule-2);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+.trackMark {
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+
+.score {
+  grid-area: score;
+  min-width: 2ch;
+  text-align: right;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.meta {
+  grid-area: meta;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin-top: 3px;
+  white-space: nowrap;
+}
+
+.tier {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.6875rem;
+  color: var(--ink-2);
+}
+
+.tag {
+  flex: none;
+  padding: 3px 5px 2px;
+  border: 1px solid var(--rule-2);
+  border-radius: var(--r-1);
+  font-size: 0.625rem;
+  color: var(--ink-2);
+}
+
+/* the visitor's own result */
+.tagMine {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.rowMine .who {
+  font-weight: 720;
+}
+
+.ago {
+  flex: none;
+  margin-left: auto;
+  font-size: 0.75rem;
+  color: var(--ink-3);
+}
+
+/* The section's meter. Only where it can stand beside the list. */
+.meterPanel {
+  display: none;
+}
+
+.figure {
+  min-width: 0;
+}
+
+@media (min-width: 720px) {
+  .grid {
+    --row-h: 50px;
+  }
+
+  /* one line: who, where on the scale, the number, the class, the source, when */
+  .row {
+    grid-template-columns: 28px minmax(0, 1fr) 84px 2.4rem 132px 58px 74px;
+    grid-template-areas: none;
+    column-gap: 14px;
+    padding: 0 20px;
+  }
+
+  .mark,
+  .who,
+  .score {
+    grid-area: auto;
+  }
+
+  .track {
+    display: block;
+  }
+
+  .score {
+    font-size: 1.625rem;
+  }
+
+  .meta {
+    display: contents;
+  }
+
+  .tier {
+    margin-top: 1px;
+  }
+
+  .tag {
+    justify-self: start;
+  }
+
+  .ago {
+    margin-left: 0;
+    text-align: right;
+  }
+
+  .empty {
+    padding-inline: 20px;
+  }
+}
+
+@media (min-width: 1000px) {
+  .grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: var(--gutter);
+    row-gap: var(--gutter);
+    align-items: stretch;
+  }
+
+  .figure {
+    grid-column: 1 / -1;
+  }
+
+  /* the result on the meter: an ink edge, like a slip pulled half out of the file */
+  .row::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 8px;
+    width: 3px;
+    background: var(--ink);
+    border-radius: 0 2px 2px 0;
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform var(--t-2) var(--ease-out);
+  }
+
+  .row:hover,
+  .row:focus-visible {
+    background: var(--bench);
+  }
+
+  .rowOn::before {
+    transform: scaleX(1);
+  }
+
+  .meterPanel {
+    --pad: 20px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .meter {
+    padding: var(--pad) var(--pad) 0;
+  }
+
+  .read {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'who score'
+      'class meta';
+    align-items: center;
+    align-content: space-evenly;
+    column-gap: var(--s-4);
+    row-gap: 8px;
+    padding: 12px var(--pad) 14px;
+  }
+
+  .readWho {
+    grid-area: who;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    min-height: 36px;
+  }
+
+  .readName {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 1.25rem;
+  }
+
+  .readScore {
+    grid-area: score;
+    text-align: right;
+    font-size: 3.5rem;
+    min-width: 2ch;
+  }
+
+  .readClass {
+    grid-area: class;
+    display: flex;
+    align-items: center;
+    min-height: 26px;
+    padding-left: 2px;
+  }
+
+  .readMeta {
+    grid-area: meta;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    min-height: 26px;
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+}
+
+/* with the list at seven columns the class gives way before the name does */
+@media (min-width: 1000px) and (max-width: 1239px) {
+  .row {
+    grid-template-columns: 28px minmax(0, 1fr) 2.4rem 124px 58px 70px;
+  }
+
+  .track {
+    display: none;
+  }
+}

@@ -1,0 +1,311 @@
+.hero {
+  position: relative;
+  background: var(--paper);
+  padding-top: 10px;
+  padding-bottom: 44px;
+}
+
+/* Phone: one column, and the order is the argument:
+   the claim, the post, the question, the meter, the actions, the explanation, the specimen. */
+.grid {
+  display: flex;
+  flex-direction: column;
+}
+
+.eyebrow {
+  order: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: var(--ink);
+  line-height: 1.25;
+  font-size: 0.8125rem;
+}
+
+.datum {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin-top: 0.3em;
+  background: var(--ink);
+}
+
+.evidence {
+  display: contents;
+}
+
+.post {
+  order: 2;
+  margin-top: 10px;
+}
+
+.title {
+  order: 3;
+  margin-top: 20px;
+  font-size: clamp(2.5rem, 12.4vw, 3.25rem);
+  font-stretch: 70%;
+}
+
+.karen {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.squiggle {
+  position: absolute;
+  left: 0;
+  bottom: -0.1em;
+  width: 100%;
+}
+
+/* Karen's note, in the white between the headline and the instrument.
+   It is nearly level here: a steeper line would climb into the headline. */
+.pen {
+  --tilt: -2deg !important;
+  order: 4;
+  align-self: flex-end;
+  margin: 16px 4px 0 0;
+  font-size: 1.4375rem;
+  white-space: nowrap;
+}
+
+.instrument {
+  order: 5;
+  margin-top: 6px;
+}
+
+.actions {
+  order: 6;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.sub {
+  order: 7;
+  margin-top: 24px;
+}
+
+.specimen {
+  order: 8;
+  margin-top: 36px;
+  max-width: 290px;
+}
+
+/* the edge of the bench: a rule graduated like the scale on the meter */
+.ruler {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 12px;
+  background-image:
+    linear-gradient(to right, var(--ink) 1px, transparent 1px),
+    linear-gradient(to right, var(--ink) 1px, transparent 1px);
+  background-size:
+    80px 12px,
+    8px 5px;
+  background-position:
+    var(--page-margin) 100%,
+    var(--page-margin) 100%;
+  background-repeat: repeat-x;
+  opacity: 0.55;
+}
+
+@media (min-width: 420px) {
+  .actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Tablet: two rows. On top the words (the claim, the post, the question, the actions) with the
+   specimen standing beside them; under that the instrument at full width, lying down (see
+   Instrument.module.css). The paragraph follows the instrument, as on the phone. */
+@media (min-width: 600px) and (max-width: 1099.98px) {
+  .hero {
+    padding-top: 24px;
+    padding-bottom: 64px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(190px, 31vw, 256px);
+    grid-template-areas:
+      'eyebrow pen'
+      'post specimen'
+      'title specimen'
+      'actions specimen'
+      'instrument instrument'
+      'sub sub';
+    column-gap: clamp(24px, 4.4vw, 44px);
+    align-items: start;
+  }
+
+  .eyebrow {
+    grid-area: eyebrow;
+    font-size: 0.875rem;
+  }
+
+  .post {
+    grid-area: post;
+    margin-top: 12px;
+  }
+
+  .title {
+    grid-area: title;
+    margin-top: 24px;
+    font-size: clamp(2.5rem, calc(9.3vw - 14px), 4.75rem);
+    font-stretch: 74%;
+  }
+
+  .actions {
+    grid-area: actions;
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 24px;
+  }
+
+  .specimen {
+    grid-area: specimen;
+    align-self: end;
+    margin: 0;
+    max-width: none;
+  }
+
+  /* top right, over the jar. It takes no height, so it does not push the post down. */
+  .pen {
+    --tilt: -4deg !important;
+    grid-area: pen;
+    align-self: start;
+    justify-self: start;
+    height: 0;
+    margin: 2px 0 0;
+    font-size: 1.625rem;
+    white-space: normal;
+    width: 7.6em;
+  }
+
+  .instrument {
+    grid-area: instrument;
+    margin-top: 32px;
+  }
+
+  .sub {
+    grid-area: sub;
+    margin-top: 28px;
+    max-width: 40rem;
+  }
+}
+
+/* Desktop: words on the left, the instrument on the right at full height.
+   The evidence row (the request and the specimen) stands on the same baseline as the instrument. */
+@media (min-width: 1100px) {
+  .hero {
+    padding-top: clamp(20px, 3.4vh, 44px);
+    padding-bottom: clamp(40px, 5.6vh, 64px);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 6.7fr) minmax(0, 5.3fr);
+    grid-template-rows: auto auto auto auto 1fr;
+    grid-template-areas:
+      'eyebrow instrument'
+      'title instrument'
+      'sub instrument'
+      'actions instrument'
+      'evidence instrument';
+    column-gap: clamp(32px, 4vw, 64px);
+    align-items: start;
+  }
+
+  .eyebrow {
+    grid-area: eyebrow;
+    font-size: 1rem;
+    padding-top: 6px;
+  }
+
+  .datum {
+    width: 8px;
+    height: 8px;
+  }
+
+  .title {
+    grid-area: title;
+    margin-top: 16px;
+    font-size: clamp(4.125rem, min(6vw, 9.3vh), 5.75rem);
+    font-stretch: 76%;
+  }
+
+  .sub {
+    grid-area: sub;
+    margin-top: 20px;
+    max-width: 41rem;
+    font-size: 1.125rem;
+    line-height: 1.5;
+  }
+
+  .actions {
+    grid-area: actions;
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 24px;
+  }
+
+  /* The specimen grows with the height of the screen, upward from the shared baseline, so a tall
+     screen does not leave a hole between the buttons and the request. */
+  .evidence {
+    grid-area: evidence;
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(204px, min(19vw, calc(68vh - 344px)), 280px);
+    column-gap: clamp(28px, 3.4vw, 52px);
+    align-items: end;
+    align-self: end;
+    margin-top: clamp(20px, 3.4vh, 44px);
+  }
+
+  .post,
+  .specimen {
+    margin-top: 0;
+    max-width: none;
+  }
+
+  .instrument {
+    grid-area: instrument;
+    margin-top: 0;
+    max-width: none;
+    align-self: stretch;
+  }
+
+  /* in the white beside the buttons, over the jar: she is talking about being put under it.
+     Below 1220 px the buttons reach into that white, so the note is left out rather than squeezed. */
+  .pen {
+    display: none;
+    --tilt: -4deg !important;
+    transform-origin: 0 50%;
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 10px);
+    width: 7.6em;
+    margin: 0;
+    font-size: 1.8125rem;
+    white-space: normal;
+    text-align: left;
+  }
+}
+
+@media (min-width: 1220px) {
+  .pen {
+    display: inline-block;
+  }
+}
+
+@media (min-width: 1400px) and (min-height: 860px) {
+  .sub {
+    font-size: 1.1875rem;
+    max-width: 43rem;
+  }
+}

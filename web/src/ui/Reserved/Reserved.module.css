@@ -1,0 +1,37 @@
+.reserved {
+  --h: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--h);
+  border: 1px dashed var(--rule-2);
+  border-radius: var(--r-3);
+  /* hatching: the drawing convention for "not drawn here" */
+  background-image: repeating-linear-gradient(135deg, var(--rule) 0 1px, transparent 1px 9px);
+}
+
+.text {
+  padding: 7px 10px 6px;
+  background: var(--paper);
+  border: 1px solid var(--rule-2);
+  border-radius: var(--r-1);
+  color: var(--ink-2);
+  text-transform: none;
+  letter-spacing: 0.04em;
+  font-size: 0.8125rem;
+}
+
+:global([data-tone='bench']) .text {
+  background: var(--bench);
+}
+
+:global([data-tone='ink']) .reserved {
+  border-color: var(--on-ink-3);
+  background-image: repeating-linear-gradient(135deg, var(--on-ink-rule) 0 1px, transparent 1px 9px);
+}
+
+:global([data-tone='ink']) .text {
+  background: var(--ink);
+  border-color: var(--on-ink-3);
+  color: var(--on-ink-2);
+}

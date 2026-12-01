@@ -1,0 +1,82 @@
+.chip {
+  --hl: var(--hl-x);
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  color: var(--ink);
+  white-space: nowrap;
+  vertical-align: baseline;
+}
+
+/* The letter sits on a stroke of highlighter: a slightly slanted block, like one pass of a chisel tip marker. */
+.letter {
+  position: relative;
+  z-index: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.5em;
+  height: 1.5em;
+  padding: 0 0.28em;
+  font-stretch: 84%;
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.letter::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--hl);
+  border-radius: var(--r-1);
+  transform: skewX(-7deg);
+}
+
+.sm {
+  font-size: 0.6875rem;
+}
+
+.md {
+  font-size: 0.8125rem;
+}
+
+.lg {
+  font-size: 1.0625rem;
+}
+
+.name {
+  font-stretch: 92%;
+  font-weight: 550;
+  letter-spacing: 0;
+}
+
+.named .name {
+  margin-left: 0.45em;
+}
+
+/* [K]nows better: the stroke is on the initial and the word runs on from it */
+.joined .letter {
+  min-width: 0;
+  padding: 0 0.04em 0 0.2em;
+  font-stretch: 92%;
+  font-weight: 700;
+}
+
+.joined .letter::before {
+  right: -0.1em;
+}
+
+.joined .name {
+  margin-left: 0;
+}
+
+.named.sm,
+.named.md {
+  font-size: 0.875rem;
+}
+
+.named.lg {
+  font-size: 1rem;
+}

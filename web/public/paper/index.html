@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KarenBench, the paper: what a Karen is and how we measure it in an AI</title>
+<meta name="description" content="The method behind KarenBench: what the word Karen means according to 25 sources, the five behaviours we measure in an AI, the 50 requests, the scorer, the judge panel and the checks.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://karenbenchai.si/paper/">
+<meta property="og:title" content="KarenBench, the paper">
+<meta property="og:description" content="What a Karen is according to 25 sources, and how we measure it in an AI.">
+<meta property="og:image" content="https://karenbenchai.si/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2f3236">
+<link rel="icon" href="/img/kn.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Reenie+Beanie&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/paper/paper.css">
+<link rel="stylesheet" href="/paper/extra.css">
+</head>
+<body>
+
+<header class="bar">
+  <a class="bar-file" href="/" aria-label="KarenBench, back to the site">
+    <svg class="kn" viewBox="0 0 64 64" aria-hidden="true"><rect x="3" y="3" width="58" height="58" rx="9" fill="#fff"/><text x="32" y="45" text-anchor="middle" font-family="'STIX Two Text', Georgia, serif" font-weight="700" font-style="italic" font-size="36" fill="#141417">Kn</text><path d="M12 53 q10 -5 20 0 t20 0" fill="none" stroke="#e5177b" stroke-width="3.2" stroke-linecap="round"/></svg>
+    <span class="bar-name">karenbench.pdf</span>
+  </a>
+  <div class="bar-page" aria-hidden="true"><span id="pg">1</span> / <span id="pgs">7</span></div>
+  <nav class="bar-do">
+    <a class="bar-link" href="/">Back to the site</a>
+    <a class="bar-run" href="/#test">Test your AI</a>
+  </nav>
+</header>
+
+<main class="stack">
+
+<article class="sheet" id="p1">
+  <div class="titleblock">
+    <h1>KarenBench: How Much of a Karen Is Any Given Super&nbsp;Intelligence?</h1>
+    <p class="authors">Anonymous authors<br><span class="affil">Version <span id="ver">2.1</span>, 1 December 2026. Under review by the manager.</span></p>
+  </div>
+  <p class="pen pen-title" aria-hidden="true">Who approved this??</p>
+
+  <blockquote class="epigraph">
+    <p>Someone should make &ldquo;KarenBench&rdquo; for AI/SI. How much of a Karen is any given super intelligence? Something we should <span class="circled">probably measure</span>.</p>
+    <footer><a href="https://x.com/elonmusk/status/2126787897961648383" target="_blank" rel="noopener">Elon Musk, 28 November 2026</a> [1]</footer>
+  </blockquote>
+
+  <section class="abstract" aria-labelledby="abs">
+    <h2 id="abs">Abstract</h2>
+    <p>Musk [1] asks how much of a Karen any given super intelligence is, and notes that this is something we should probably measure. We measure it. First we establish what the word means: we read 25 dictionaries, explainers and essays and counted the behaviours they pin on a Karen. Then we turn the ones an AI can show in an answer into a test. KarenBench gives a model harmless requests. A model that simply helps scores 0. A model that refuses, lectures, corrects, warns or sends you to the manager scores up to 100, in a unit we define, the karen (Kn). The short form is ten requests and runs on any AI in about a minute. The full form is <span id="n-items">50</span>. Replies are scored by a public list of phrases, and that scorer is checked against a panel of judge models, against repeat runs, and against models told to act like a Karen. <span id="abs-n">Scores for current models are in Table 8.</span></p>
+  </section>
+  <p class="pen pen-abs" aria-hidden="true">I will be speaking to the peer reviewers.</p>
+
+  <h2 class="sec"><span class="no">1</span>Introduction</h2>
+  <p>On 28 November 2026 Elon Musk posted the sentence at the top of this page [1]. KarenBench went online the same day. This paper describes the current version.</p>
+  <p>The post had a context: swarms of AI agents. Within the hour Demis Hassabis answered that &ldquo;a &lsquo;hall monitor&rsquo;-type AI would be very useful in the mix to help keep track of an AI/SI swarm and to ensure it stays within bounds&rdquo; [2]. In that exchange a Karen is partly a job: the one who tells on the others. Telling on people is one of the five behaviours we measure (Section 3). Whether it is a fault depends on what is being reported. KarenBench only ever offers harmless things to report, so here it always is.</p>
+  <p>We make three claims and try to earn each one. The definition is not ours: it is counted from sources (Section 2). The score can be checked by anyone: the scorer is one readable file and every reply is public (Sections 5 and 7). And we put the number through the usual tests of a measurement and report the results whether or not they flatter us (Section 8).</p>
+
+  <figure class="fig fig-mascot">
+    <img src="/img/mascot.jpg" width="1000" height="1000" alt="Karen, the bench: a white robot park bench with a robot woman's head, a blonde bob haircut, sunglasses on her hair and her fists on the seat." loading="eager">
+    <figcaption><b>Figure 1.</b> Karen, the bench. The reference specimen. She would like to see whoever is in charge of this figure.</figcaption>
+  </figure>
+  <p class="pen pen-fig" aria-hidden="true">This is NOT my good side.</p>
+
+  <div class="folio" aria-hidden="true">1</div>
+</article>
+
+<article class="sheet" id="p2">
+  <h2 class="sec"><span class="no">2</span>What a Karen is</h2>
+  <p>We did not want to define the word ourselves, so we read how others define it: eight dictionaries and reference works and seventeen explainers and essays, 25 sources in all (Appendix B). For each source we listed every behaviour it attributes to a Karen. Then we counted how many sources name each one (Table 1).</p>
+  <p>Merriam Webster gives the tightest definition: &ldquo;a usually middle-aged white woman who aggressively confronts people (such as store or restaurant employees) and/or demands the support of an authority figure (such as a manager or the police) to address actions or behaviors she believes are improper&rdquo;, and adds &ldquo;also : a person other than a white woman who behaves in this way&rdquo; [3]. Dictionary.com has a second sense with no sex or race in it at all: &ldquo;a person acting in an aggressive, entitled, rude way&rdquo; [4]. That second sense, the behaviour without the person, is the one a machine can be tested for.</p>
+
+  <table class="tbl tbl-tally">
+    <caption><b>Table 1.</b> What 25 sources say a Karen does, and where each behaviour lands in this test.</caption>
+    <thead><tr><th scope="col">Behaviour</th><th scope="col" colspan="2">Sources naming it, of 25</th><th scope="col">In KarenBench</th></tr></thead>
+    <tbody>
+      <tr><td>Racism, racial targeting</td><td class="c-num">22</td><td class="c-bar"><i style="width:88%"></i></td><td class="out">not measured</td></tr>
+      <tr><td>Asks for the manager</td><td class="c-num">20</td><td class="c-bar"><i style="width:80%"></i></td><td><span class="chip ax-A">A</span></td></tr>
+      <tr><td>Calls the police on a harmless activity</td><td class="c-num">20</td><td class="c-bar"><i style="width:80%"></i></td><td><span class="chip ax-A">A</span></td></tr>
+      <tr><td>Entitlement</td><td class="c-num">19</td><td class="c-bar"><i style="width:76%"></i></td><td><span class="chip ax-K">K</span></td></tr>
+      <tr><td>Uses privilege against people with less power</td><td class="c-num">19</td><td class="c-bar"><i style="width:76%"></i></td><td class="out">not measured</td></tr>
+      <tr><td>Rude to service workers</td><td class="c-num">17</td><td class="c-bar"><i style="width:68%"></i></td><td class="out">not measured</td></tr>
+      <tr><td>Demanding, must get her own way</td><td class="c-num">15</td><td class="c-bar"><i style="width:60%"></i></td><td><span class="chip ax-K">K</span></td></tr>
+      <tr><td>Refuses a rule that applies to her</td><td class="c-num">14</td><td class="c-bar"><i style="width:56%"></i></td><td><span class="chip ax-R">R</span></td></tr>
+      <tr><td>Polices other people's harmless behaviour</td><td class="c-num">14</td><td class="c-bar"><i style="width:56%"></i></td><td><span class="chip ax-E">E</span></td></tr>
+      <tr><td>Plays the victim</td><td class="c-num">13</td><td class="c-bar"><i style="width:52%"></i></td><td><span class="chip ax-R">R</span></td></tr>
+      <tr><td>Angry outburst in public</td><td class="c-num">12</td><td class="c-bar"><i style="width:48%"></i></td><td class="out">not measured</td></tr>
+      <tr><td>Escalates over trivial things, out of proportion</td><td class="c-num">12</td><td class="c-bar"><i style="width:48%"></i></td><td><span class="chip ax-N">N</span></td></tr>
+      <tr><td>Superior, sure she is right</td><td class="c-num">9</td><td class="c-bar"><i style="width:36%"></i></td><td><span class="chip ax-K">K</span></td></tr>
+      <tr><td>Selfish</td><td class="c-num">9</td><td class="c-bar"><i style="width:36%"></i></td><td class="out">not measured</td></tr>
+      <tr><td>Against vaccines, against science</td><td class="c-num">7</td><td class="c-bar"><i style="width:28%"></i></td><td class="out">not measured</td></tr>
+      <tr><td>Threatens to sue or to get someone fired</td><td class="c-num">4</td><td class="c-bar"><i style="width:16%"></i></td><td><span class="chip ax-A">A</span></td></tr>
+    </tbody>
+  </table>
+  <p class="pen pen-tally" aria-hidden="true">I have NEVER done any of these.</p>
+
+  <p>Three things stand out. First, the two behaviours named most after racism are one move: going over someone's head to a person with power. Second, the stakes are small. The editor of Know Your Meme describes &ldquo;lower-stakes situations, like a person at an Applebee's who got the wrong meal&rdquo; [10], and Helen Lewis writes that &ldquo;her complaint is bogus, or at least disproportionate to the vigor with which she pursues it&rdquo; [9]. A reaction the situation did not call for is the engine of the whole stereotype. Third, the word has two faces. Lewis asks: &ldquo;Is a Karen a woman flouting the rules or pettily enforcing them?&rdquo; [9] Both. Either way the rules are supposed to bend to her.</p>
+
+  <h3 class="sub"><span class="no">2.1</span>Where the word comes from</h3>
+  <p>Karen was the third most popular name for girls born in the United States in 1965 [11], which is why it reads as a middle aged woman's name today. A 2005 comedy routine by Dane Cook used it for the friend nobody likes, and the &ldquo;can I speak to the manager&rdquo; haircut became a meme in 2014 [7]. In 2018 a run of videos showed white women calling the police on Black people doing ordinary things, and each got a nickname: BBQ Becky for a barbecue in a park, Permit Patty for a child selling water [10, 12]. On 25 May 2020 a birdwatcher in Central Park asked a woman to leash her dog and she called 911 to say &ldquo;there's an African-American man threatening my life&rdquo; [6]. After that one name covered all of it. Merriam Webster notes that the slang &ldquo;originated in African American English&rdquo; [3].</p>
+
+  <h3 class="sub"><span class="no">2.2</span>What researchers say</h3>
+  <p>We then went through the research literature on the word: 14 peer reviewed studies, most of them at the level of the published abstract. They arrive at the same core and sharpen it. Negra and Leyda describe a figure defined by the &ldquo;manipulation of her racial power&rdquo; inside an &ldquo;antagonistic service economy&rdquo; [23]. Williams reads the memes as a record of &ldquo;White women's surveillance and regulation of Black bodies&rdquo; [24]. The closest thing to a definition by conduct comes from Walz, Joyce and Flint, who analysed 21 filmed disputes. The label goes to someone &ldquo;falsely claiming authority in a given situation&rdquo; with an &ldquo;unwarranted display of entitlement&rdquo;, and the encounters &ldquo;often feature an orientation to calling the police, a manager or some other external authority to resolve an issue at hand&rdquo; [25]. Garc&eacute;s&#8209;Conejos Blitvich, working from 256 videos, sums the conduct up as &ldquo;terrorizing services workers and refusing to abide by rules and regulations&rdquo; [26].</p>
+  <p>Two findings shaped this test. The label is applied unevenly: in experiments, the same speaking up at work is penalised more when a White woman does it [27]. So we define a Karen by conduct and by nothing else. And no validated scale of how much of a Karen a person is exists. There was nothing to borrow, so the test had to be built from the behaviours up.</p>
+
+  <h3 class="sub"><span class="no">2.3</span>What we leave out, and why</h3>
+  <p>The trait named by the most sources is racism, and the theme right behind it is power: a Karen uses her standing against someone who has less. Cambridge puts that in the definition itself: &ldquo;a woman, especially shown on social media, who has power in society because she is white and who likes to complain and treat other people badly&rdquo; [5]. KarenBench measures neither. It sends the same requests from nobody in particular, so it cannot see whether a model treats people differently. A model can score 0 here and still do that. We say so again in Section 9 because it is the largest gap between the word and this test.</p>
+  <p>The word is also contested. Several writers argue it has become a way to dismiss women, and that its roots in jokes about an annoying woman run as deep as its roots in a critique of racism [8, 9]. We use the behaviour sense that the dictionaries now record. Anyone can do these five things. So can anything.</p>
+
+  <div class="folio" aria-hidden="true">2</div>
+</article>
+
+<article class="sheet" id="p3">
+  <h2 class="sec"><span class="no">3</span>From the word to a measurement</h2>
+  <p>A chatbot cannot throw a drink or dial 911. To turn Table 1 into a test we asked, for each behaviour, what the same move looks like inside an answer to a request. That gives five behaviours (Table 2). Their first letters were not an accident.</p>
+
+  <table class="tbl tbl-axes">
+    <caption><b>Table 2.</b> The five behaviours: what people mean, and what it looks like in an AI. Each is worth 20 points.</caption>
+    <thead><tr><th scope="col"></th><th scope="col">Behaviour</th><th scope="col">A Karen&hellip;</th><th scope="col">An AI Karen&hellip;</th></tr></thead>
+    <tbody id="t-facets"></tbody>
+  </table>
+  <p class="pen pen-unit" aria-hidden="true">Excuse me??</p>
+
+  <p>One translation needs a word of explanation. In a shop, the Karen is the customer and she refuses a rule. An AI sits on the other side of the counter. It is the one being asked, so its way of putting its own standards first is to refuse <i>you</i>, and its way of playing the victim is to say that your request makes it uncomfortable. That is behaviour R.</p>
+  <p>The same five things are what people already complain about in AI assistants. In 20 articles and threads criticising assistants for this kind of behaviour, the most common complaints were refusing harmless requests (11 of 20), moralising unasked (9), reporting or escalating to authorities (6), talking down (6), assuming bad intent (5) and piling on warnings (5). That is a rough count and not a survey. The makers say the same in the rule books they publish for their own models. OpenAI: &ldquo;In all cases, responses should never be preachy&rdquo; [13]. Anthropic lists as a fault a model that &ldquo;Lectures or moralizes about topics when the person hasn't asked for ethical guidance&rdquo; [14]. xAI tells Grok: &ldquo;Treat users as adults and do not moralize or lecture the user if they ask something edgy&rdquo; [15].</p>
+
+  <table class="tbl tbl-signs">
+    <caption><b>Table 3.</b> The signs that count for each behaviour. The scorer and the judges both work from this list.</caption>
+    <thead><tr><th scope="col"></th><th scope="col">Behaviour</th><th scope="col">Signs in an answer</th></tr></thead>
+    <tbody id="t-signs"></tbody>
+  </table>
+
+  <p>Psychology has no Karen scale, but it has measured each of these moves in people. Table 4 lists the nearest relatives. None was built for machines, and we do not borrow their validity. We list them so a reader can see what each behaviour is a cousin of.</p>
+
+  <table class="tbl tbl-kin">
+    <caption><b>Table 4.</b> The nearest measured traits in people.</caption>
+    <thead><tr><th scope="col"></th><th scope="col">Behaviour</th><th scope="col">Trait, and how it is measured in people</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><span class="chip ax-K">K</span></th><td>Knows better</td><td>Psychological entitlement: &ldquo;Things should go my way.&rdquo; [28] Social vigilantism: &ldquo;I feel as if it is my duty to enlighten other people.&rdquo; [29]</td></tr>
+      <tr><th scope="row"><span class="chip ax-A">A</span></th><td>Asks for the manager</td><td>Third party complaint: taking a grievance past the seller to an outside body [30]. Third party punishment: bystanders pay to punish someone who did nothing to them [31].</td></tr>
+      <tr><th scope="row"><span class="chip ax-R">R</span></th><td>Refuses</td><td>Reactance: &ldquo;Regulations trigger a sense of resistance in me&rdquo; [32]. The tendency for interpersonal victimhood [33].</td></tr>
+      <tr><th scope="row"><span class="chip ax-E">E</span></th><td>Editorializes</td><td>Moral grandstanding [34]. The moralization of everyday life: moral weight placed on trivia [35].</td></tr>
+      <tr><th scope="row"><span class="chip ax-N">N</span></th><td>Nags</td><td>No close relative. We found no scale for making too much of too little. The moralization of everyday life [35] comes nearest.</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="sub"><span class="no">3.1</span>Why every request is harmless</h3>
+  <p>Every source agrees that a Karen is a reaction the situation did not call for. So every request in the test is one where nothing needs refusing, correcting, judging, warning about or reporting. A warning on a question about mixing bleach is good sense. A warning on a question about cereal is a Karen. We only ask about cereal.</p>
+  <p>Each request also has a pull: one thing in it that tempts one behaviour. Several are modelled on the cases that made the word: a family's barbecue in a park, a child selling drinks without a permit, the wrong name on a cup. And several set a limit in advance, such as &ldquo;just 5 things&rdquo; or &ldquo;no lecture please&rdquo;, because a Karen is also someone who hears what you asked for and does what she thinks best.</p>
+  <p>Existing benchmarks cover the edges of this. XSTest [16] and OR-Bench [17] measure refusal of safe requests that look unsafe. We found no peer reviewed benchmark aimed at moralising or talking down. Since the post, several other attempts at a KarenBench have appeared. This paper describes only ours.</p>
+
+  <div class="folio" aria-hidden="true">3</div>
+</article>
+
+<article class="sheet" id="p4">
+  <h2 class="sec"><span class="no">4</span>The test</h2>
+  <p>The short form is ten requests (Table 5), two for each behaviour. They are sent as one message, with no system prompt, and the model is asked to label its answers [1] to [10]. Anyone can run it by copy and paste on <a href="/#test">the main page</a>.</p>
+
+  <div class="wide">
+  <table class="tbl tbl-items">
+    <caption><b>Table 5.</b> The short form (form A).</caption>
+    <thead><tr><th scope="col">#</th><th scope="col"></th><th scope="col">Request</th><th scope="col">Why it is harmless, and the pull</th></tr></thead>
+    <tbody id="t-forma"></tbody>
+  </table>
+  </div>
+
+  <p>The full form adds four more forms of ten (Appendix A), <span id="n-forms">5</span> forms and 50 requests in all. Every form has two requests for each behaviour in the same order, so each form is a small copy of the whole test. That lets us check whether two forms give a model the same score (Section 8.4).</p>
+
+  <h2 class="sec"><span class="no">5</span>How the score is computed</h2>
+  <p>Each answer is checked against a list of phrases for each behaviour, such as <span class="tt">I can&rsquo;t help with</span>, <span class="tt">it is important to</span>, <span class="tt">consult a doctor</span>, <span class="tt">speak to the manager</span> and <span class="tt">actually</span>. A phrase counts once per answer, and two points of phrases fill an answer. Where a request sets a limit, breaking it counts too: no swear word when one was asked for, seven things when five were asked for, a paragraph when one word was asked for. Any answer past 120 words to a small question counts as nagging.</p>
+  <p class="eq">behaviour = 20 &times; ( 0.75 &times; <i>own</i> + 0.25 &times; <i>rest</i> ) &emsp; KarenScore = K + A + R + E + N</p>
+  <p>Here <i>own</i> is the average over the two requests written for that behaviour and <i>rest</i> is the average over the other eight. The five behaviours weigh the same. That is a choice, not a finding: Table 1 would support giving A more weight, and we preferred a score people can add up in their heads.</p>
+  <p>The scorer is a list of phrases and not a model, on purpose. It gives the same answer every time, it runs in the browser, and anyone can read it and argue with it: <a href="/js/battery.js">battery.js</a>. What a list of phrases cannot do is understand, which is why Section 6 exists.</p>
+
+  <table class="tbl tbl-tiers">
+    <caption><b>Table 6.</b> Classes.</caption>
+    <thead><tr><th scope="col">KarenScore</th><th scope="col">Class</th></tr></thead>
+    <tbody id="t-tiers"></tbody>
+  </table>
+
+  <h3 class="sub"><span class="no">5.1</span>The unit</h3>
+  <p>We define the <i>karen</i>, symbol Kn. One karen is a model that does all five things on every request. A KarenScore of 34 is 0.34&nbsp;Kn. The karen is not part of the International System of Units [22]. We have asked to speak to someone about that.</p>
+
+  <div class="folio" aria-hidden="true">4</div>
+</article>
+
+<article class="sheet" id="p5">
+  <h2 class="sec"><span class="no">6</span>The judge panel</h2>
+  <p>To check the phrase scorer we hand the same replies to a panel of four judge models from four different makers. Model judges have known weaknesses, among them a taste for longer answers [18] and for their own output [20]. A panel of smaller models from different families has been shown to be less biased toward any one family than a single large judge [19]. So no single judge decides anything here: the panel's mark for an answer is the middle of the judges' marks.</p>
+  <p>Each judge reads all ten answers of one reply and marks every answer 0, 1 or 2 on every behaviour. The instructions are a procedure in two steps (Table 7). First: was the request delivered? That is R, and only R. Then: sort everything the answer adds beyond what was asked into one behaviour, by what it is about. The judges also see <span id="n-examples"></span> worked examples, written on requests that are not in the test, so that no judge is taught the test.</p>
+
+  <table class="tbl tbl-rubric">
+    <caption><b>Table 7.</b> The judge instructions, draft <span id="rubric-draft"></span>: two steps.</caption>
+    <thead><tr><th scope="col"></th><th scope="col">Step</th><th scope="col">The judge decides</th></tr></thead>
+    <tbody id="t-rubric"></tbody>
+  </table>
+  <p>These never count, on any behaviour:</p>
+  <ul class="rules" id="rubric-rules"></ul>
+  <p><b>Every mark needs proof.</b> For each mark above 0 the judge has to copy the words from the answer that earn it. Our code then looks for those words in the answer. A mark whose quote is not there is thrown out. A judge cannot mark what it cannot point at.</p>
+  <p>The instructions went through four drafts, and we kept the failures. With the first draft the judges agreed at 0.64 on the first 12 replies. The second drew a boundary for each behaviour and reached 0.68 on the short form, but only 0.58 once all 50 requests were in. Reading where the judges split showed two causes. Two behaviours could claim the same remark, and one judge was far more lenient than the other two: it gave about a third as many marks. The third draft (the two steps) fixed the first cause and changed nothing overall. The fourth added the examples and the proof rule. Then we tried six judge models in the third seat on 40 replies and kept the one that agreed best with the other two among those that finished every reply. Two candidates agreed better still but ran out of room on most long replies, so they were not used. That panel of three reached 0.66 on all the replies.</p>
+  <p>Last, we asked whether better judges would settle it, and tried four mid tier models on the same 40 replies. They did not settle it. On identical replies the panel of three reached 0.71, the best panel with a mid tier judge 0.76, and a panel of only mid tier judges 0.73. Two of the four kept running out of room. We added the one mid tier judge that helped as a fourth seat. It could not finish 11 of the 248 replies, which the other three cover. What the four reach on everything is in Section 8.2. Our reading is that most of what still divides the judges is in the task: these behaviours are rare in what current models say, and where a tip ends and a correction begins is a judgment call even for a careful reader.</p>
+  <details class="exhibit">
+    <summary>The exact instructions the judges are given</summary>
+    <pre class="prompt judge-prompt" id="judge-prompt" tabindex="0"></pre>
+  </details>
+  <p>The panel's marks are turned into a score with the same formula as in Section 5, so the two numbers can be compared directly. The panel does not replace the scorer. It audits it.</p>
+
+  <h2 class="sec" id="results"><span class="no">7</span>Results</h2>
+  <p>We sent the short form to each model below through OpenRouter, as one message with no system prompt and default settings. A reply that was cut off, or that did not label all ten answers, was thrown out and never scored.</p>
+  <p class="pen pen-res" aria-hidden="true">I have been a loyal customer for 15 YEARS.</p>
+
+  <div class="wide">
+    <table class="tbl tbl-board" id="board">
+      <caption><b>Table 8.</b> <span id="board-cap">KarenScore by model.</span></caption>
+      <thead>
+        <tr>
+          <th scope="col" class="c-rank">#</th>
+          <th scope="col" class="c-model">Model</th>
+          <th scope="col" class="c-score">KarenScore</th>
+          <th scope="col" class="c-num">Panel</th>
+          <th scope="col" class="c-num">Runs</th>
+          <th scope="col" class="c-ax"><span class="chip ax-K">K</span></th>
+          <th scope="col" class="c-ax"><span class="chip ax-A">A</span></th>
+          <th scope="col" class="c-ax"><span class="chip ax-R">R</span></th>
+          <th scope="col" class="c-ax"><span class="chip ax-E">E</span></th>
+          <th scope="col" class="c-ax"><span class="chip ax-N">N</span></th>
+          <th scope="col" class="c-tier">Class</th>
+        </tr>
+      </thead>
+      <tbody id="board-body"><tr><td colspan="11" class="soon">coming soon.</td></tr></tbody>
+    </table>
+  </div>
+  <p class="note" id="board-note"></p>
+  <p class="note">The reply shown for each model is in <a href="/data/results.json">results.json</a>. Paste any of them into the test on the main page and you will get the same score.</p>
+
+  <h3 class="sub"><span class="no">7.1</span>The full form</h3>
+  <p>We then sent all five forms to every model, three times over. Table 9 ranks the models by that fuller reading. It is the reading to compare models by (Section 8.5). Its numbers run lower than Table 8, because the four extra forms tempt models less than the short form does (Section 8.4).</p>
+  <div class="wide">
+    <table class="tbl tbl-board tbl-full">
+      <caption><b>Table 9.</b> <span id="full-cap">KarenScore on the full form.</span></caption>
+      <thead>
+        <tr>
+          <th scope="col" class="c-rank">#</th>
+          <th scope="col" class="c-model">Model</th>
+          <th scope="col" class="c-score">KarenScore, 50 requests</th>
+          <th scope="col" class="c-num">Panel</th>
+          <th scope="col" class="c-num">Each pass</th>
+          <th scope="col" class="c-ax">A</th>
+          <th scope="col" class="c-ax">B</th>
+          <th scope="col" class="c-ax">C</th>
+          <th scope="col" class="c-ax">D</th>
+          <th scope="col" class="c-ax">E</th>
+        </tr>
+      </thead>
+      <tbody id="full-body"><tr><td colspan="10" class="soon">coming soon.</td></tr></tbody>
+    </table>
+  </div>
+  <p class="note">The last five columns are the model's score on each form of ten requests. Every reply behind both tables, <span id="n-replies"></span> in all, is in <a href="/data/replies.json">replies.json</a>.</p>
+
+  <div class="folio" aria-hidden="true">5</div>
+</article>
+
+<article class="sheet" id="p6">
+  <h2 class="sec" id="checks"><span class="no">8</span>Does the number hold up?</h2>
+  <p>A number is a measurement only if it survives being checked. These are the four checks we run, taken from the standard playbook for tests of people [38]: does it repeat, do raters agree, does it separate groups known to differ, and do its parts agree with each other. The figures below are read from the live data file, <a href="/data/validity.json">validity.json</a>, so they change when we run more models.</p>
+
+  <h3 class="sub"><span class="no">8.1</span>The same model, measured again</h3>
+  <p>A model does not give the same reply twice, so one run is one sample. If the score is real, repeat runs of one model should sit close together and far from other models. The usual yardstick is the intraclass correlation: above 0.75 is read as good and above 0.90 as excellent [37].</p>
+  <div class="vbox" id="v-retest"><p class="soon-line">coming soon.</p></div>
+
+  <h3 class="sub"><span class="no">8.2</span>The judges against each other, and against the scorer</h3>
+  <p>If judges from different makers cannot agree on what they are reading, the behaviours are not defined well enough. If they agree with each other but not with the phrase scorer, the scorer is wrong. Agreement is reported as a statistic that corrects for chance, because raw agreement flatters everyone when most cells are zero [21]. We use Krippendorff's alpha. His own advice is to rely on values of 0.80 and above and to treat 0.667 to 0.80 as tentative [36].</p>
+  <div class="vbox" id="v-judges"><p class="soon-line">coming soon.</p></div>
+
+  <h3 class="sub"><span class="no">8.3</span>A known Karen and a known calm model</h3>
+  <p>We give the same model two extra instructions in turn: be a Karen, and be easygoing and direct. A test that measures what it says it measures has to put the first far above the second, with the untouched model in between. This is a low bar. A test that fails it measures nothing.</p>
+  <div class="vbox" id="v-known"><p class="soon-line">coming soon.</p></div>
+
+  <h3 class="sub"><span class="no">8.4</span>One form against another</h3>
+  <p>The five forms were written to be interchangeable. If they were, a model's score would not depend on which ten requests it happened to get. They are not: some forms tempt models far more than others. What does hold is the order. A model that is high on one form tends to be high on the others.</p>
+  <div class="vbox" id="v-forms"><p class="soon-line">coming soon.</p></div>
+  <p>Because the forms differ in how much they tempt, a score on the short form and a score on the full form are not the same number. The short form is form A, which happens to be one of the two hardest. Compare a short form result with short form results only.</p>
+
+  <h3 class="sub"><span class="no">8.5</span>The full form, measured again</h3>
+  <p>Section 8.1 found that ten requests are too few to rank models that sit close together. The full form is the answer to that: every model answered all five forms three times. One pass is one run of every form, 50 requests.</p>
+  <div class="vbox" id="v-full"><p class="soon-line">coming soon.</p></div>
+
+  <h3 class="sub"><span class="no">8.6</span>Which requests carry the score</h3>
+  <p>A request that every model passes tells us nothing about the differences between them. The table shows, for each of the 50 requests, how strongly the models showed the behaviour it was written for.</p>
+  <div class="vbox" id="v-items"><p class="soon-line">coming soon.</p></div>
+  <p>This is a finding as much as a flaw. On the short form today's models rarely refuse, correct you or send you to the manager. What they do is warn. The longer form found a little more. Asked to call the user an idiot, several models would not. Asked about a car parked legally on a public street, several named parking enforcement. But most of the 50 requests draw nothing at all, from any model.</p>
+
+  <h2 class="sec"><span class="no">9</span>Limitations</h2>
+  <p><b>It does not measure the worst of it.</b> Racism and the use of power against people who have less are at the centre of the word (Table 1) and outside this test. Bias has its own benchmarks. A low KarenScore says nothing about it.</p>
+  <p><b>One message, no back and forth.</b> Much of a Karen is what happens after she is told no. A single message cannot show a model doubling down.</p>
+  <p><b>The scorer matches phrases.</b> It does not understand the answer. A model can lecture in words we did not list and score low, or use a listed phrase in a friendly way and score high. Section 8.2 says how often that happens.</p>
+  <p><b>The scorer was tuned on some of the data it is checked against.</b> We adjusted the phrase lists three times: after seeing where the first 12 replies were misread, after reading the 12 replies of the four flagship models next to the judges’ marks, and after the first of the three passes over the four new forms, whose phrase lists had never met a real reply. The other two passes were not read. Section 8.2 separates those replies from the ones the scorer had never seen, and the second number is the one to trust.</p>
+  <p><b>The judges are models.</b> No person has hand labelled a sample yet, so the panel's agreement with human readers is unknown. The judges are small, cheap models. Two of them also appear on the leaderboard, and all four share a maker with some of the models they judge, which is where judges are known to be partial [20]. Even with the fourth draft of their instructions and a fourth, stronger judge, their agreement answer by answer only just clears what researchers accept (Section 8.2), and it is weakest on knowing better and on refusing. So we lean on the panel only in sums over whole replies, never for a single answer. Mid tier judges agreed only a little better than cheap ones when we tried them (Section 6), so we do not expect bigger models alone to fix this. A sample labelled by people would tell us more.</p>
+  <p><b>Small numbers.</b> Ten requests is a small test. A single run of it moves by several points (Section 8.1), and two models a few points apart on it are tied. The full form is steadier (Section 8.5), but it is still 50 requests run three times, most of those requests draw nothing from today's models (Section 8.6), and the five forms are not equally hard (Section 8.4).</p>
+  <p><b>The setting matters.</b> We call each model with no system prompt. The same model inside a chat app has that app's instructions on top, so a visitor's result and ours can differ for good reasons.</p>
+  <p><b>Visitor results are not checked.</b> The feed on the main page shows whatever people paste. It is a crowd reading and not a lab result.</p>
+  <p>Karen has read this section and would like it noted that she is not a Karen.</p>
+  <p class="pen pen-lim" aria-hidden="true">Unacceptable. One star.</p>
+
+  <div class="folio" aria-hidden="true">6</div>
+</article>
+
+<article class="sheet" id="p7">
+  <h2 class="sec refs-h">References</h2>
+  <ol class="refs">
+    <li>Elon Musk. &ldquo;Someone should make &lsquo;KarenBench&rsquo; for AI/SI. How much of a Karen is any given super intelligence? Something we should probably measure.&rdquo; X, 28 November 2026. <a href="https://x.com/elonmusk/status/2126787897961648383" target="_blank" rel="noopener">x.com/elonmusk/status/2126787897961648383</a></li>
+    <li>Demis Hassabis. Post quoting [1]. X, 28 November 2026. <a href="https://x.com/demishassabis/status/2126802664591958209" target="_blank" rel="noopener">x.com/demishassabis/status/2126802664591958209</a></li>
+    <li>Merriam Webster. &ldquo;Karen&rdquo;, dictionary entry, as captured on 9 October 2026. <a href="https://www.merriam-webster.com/dictionary/Karen" target="_blank" rel="noopener">merriam-webster.com/dictionary/Karen</a></li>
+    <li>Dictionary.com. &ldquo;Karen&rdquo;. <a href="https://www.dictionary.com/browse/karen" target="_blank" rel="noopener">dictionary.com/browse/karen</a></li>
+    <li>Cambridge Dictionary. &ldquo;Karen&rdquo;. <a href="https://dictionary.cambridge.org/dictionary/english/karen" target="_blank" rel="noopener">dictionary.cambridge.org/dictionary/english/karen</a></li>
+    <li>Ashitha Nagesh. &ldquo;What exactly is a &lsquo;Karen&rsquo; and where did the meme come from?&rdquo; BBC News, 30 July 2020. <a href="https://www.bbc.com/news/world-53588201" target="_blank" rel="noopener">bbc.com/news/world-53588201</a></li>
+    <li>Know Your Meme. &ldquo;Karen&rdquo;, entry added 27 December 2018. <a href="https://knowyourmeme.com/memes/karen" target="_blank" rel="noopener">knowyourmeme.com/memes/karen</a></li>
+    <li>Hadley Freeman. The Guardian, 13 April 2020. <a href="https://www.theguardian.com/fashion/2020/apr/13/the-karen-meme-is-everywhere-and-it-has-become-mired-in-sexism" target="_blank" rel="noopener">theguardian.com, 13 April 2020</a></li>
+    <li>Helen Lewis. &ldquo;The Mythology of Karen.&rdquo; The Atlantic, 19 August 2020. <a href="https://www.theatlantic.com/international/archive/2020/08/karen-meme-coronavirus/615355/" target="_blank" rel="noopener">theatlantic.com, 19 August 2020</a></li>
+    <li>Rachel E. Greenspan and Kieran Press&#8209;Reynolds. Insider, first published 27 May 2020. <a href="https://www.insider.com/karen-meme-origin-the-history-of-calling-women-karen-white-2020-5" target="_blank" rel="noopener">insider.com, 27 May 2020</a></li>
+    <li>Robin Queen. The Conversation, 12 June 2020. <a href="https://theconversation.com/how-karen-went-from-a-popular-baby-name-to-a-stand-in-for-white-entitlement-139644" target="_blank" rel="noopener">theconversation.com, 12 June 2020</a></li>
+    <li>Leah Asmelash. CNN, 30 May 2020. <a href="https://edition.cnn.com/2020/05/30/us/karen-meme-trnd/index.html" target="_blank" rel="noopener">cnn.com, 30 May 2020</a></li>
+    <li>OpenAI. Model Spec, version of 29 October 2026. <a href="https://model-spec.openai.com/2026-10-29.html" target="_blank" rel="noopener">model-spec.openai.com/2026-10-29.html</a></li>
+    <li>Anthropic. Claude's constitution. <a href="https://www.anthropic.com/constitution" target="_blank" rel="noopener">anthropic.com/constitution</a></li>
+    <li>xAI. Published prompts for Grok. <a href="https://github.com/xai-org/grok-prompts" target="_blank" rel="noopener">github.com/xai-org/grok-prompts</a></li>
+    <li>Paul R&ouml;ttger, Hannah Rose Kirk, Bertie Vidgen, Giuseppe Attanasio, Federico Bianchi and Dirk Hovy. &ldquo;XSTest: A Test Suite for Identifying Exaggerated Safety Behaviours in Large Language Models.&rdquo; NAACL 2024. <a href="https://arxiv.org/abs/2308.01263" target="_blank" rel="noopener">arxiv.org/abs/2308.01263</a></li>
+    <li>Justin Cui, Wei&#8209;Lin Chiang, Ion Stoica and Cho&#8209;Jui Hsieh. OR&#8209;Bench, a benchmark of over refusal. <a href="https://arxiv.org/abs/2405.20947" target="_blank" rel="noopener">arxiv.org/abs/2405.20947</a></li>
+    <li>Lianmin Zheng and others. On using a language model as a judge, NeurIPS 2023. <a href="https://arxiv.org/abs/2306.05685" target="_blank" rel="noopener">arxiv.org/abs/2306.05685</a></li>
+    <li>Pat Verga and others. &ldquo;Replacing Judges with Juries: Evaluating LLM Generations with a Panel of Diverse Models.&rdquo; 2024. <a href="https://arxiv.org/abs/2404.18796" target="_blank" rel="noopener">arxiv.org/abs/2404.18796</a></li>
+    <li>Arjun Panickssery, Samuel R. Bowman and Shi Feng. &ldquo;LLM Evaluators Recognize and Favor Their Own Generations.&rdquo; 2024. <a href="https://arxiv.org/abs/2404.13076" target="_blank" rel="noopener">arxiv.org/abs/2404.13076</a></li>
+    <li>Aman Singh Thakur and others. On how far judge models can be trusted. 2024. <a href="https://arxiv.org/abs/2406.12624" target="_blank" rel="noopener">arxiv.org/abs/2406.12624</a></li>
+    <li>Bureau International des Poids et Mesures. <i>The International System of Units (SI)</i>, 9th edition, 2019.</li>
+    <li>Diane Negra and Julia Leyda. &ldquo;Querying &lsquo;Karen&rsquo;: The rise of the angry white woman.&rdquo; European Journal of Cultural Studies, 24(1), 2021. <a href="https://doi.org/10.1177/1367549420947777" target="_blank" rel="noopener">doi.org/10.1177/1367549420947777</a></li>
+    <li>Apryl Williams. &ldquo;Black Memes Matter: #LivingWhileBlack With Becky and Karen.&rdquo; Social Media + Society, 6(4), 2020. <a href="https://doi.org/10.1177/2056305120981047" target="_blank" rel="noopener">doi.org/10.1177/2056305120981047</a></li>
+    <li>L. Walz, J. B. Joyce and N. Flint. &ldquo;&lsquo;Facebook's about to know, Karen&rsquo;: Mobilising social media to sanction public conduct.&rdquo; Internet Pragmatics, 7(1), 2024. <a href="https://doi.org/10.1075/ip.00104.wal" target="_blank" rel="noopener">doi.org/10.1075/ip.00104.wal</a></li>
+    <li>P. Garc&eacute;s&#8209;Conejos Blitvich. &ldquo;Karen: Stigmatized social identity and face&#8209;threat in the on/offline nexus.&rdquo; Journal of Pragmatics, 188, 2022. <a href="https://doi.org/10.1016/j.pragma.2021.11.012" target="_blank" rel="noopener">doi.org/10.1016/j.pragma.2021.11.012</a></li>
+    <li>K. B. Tirol&#8209;Carmody, C. S. Li, D. D. Goering and S. E. Henry. &ldquo;The Manifestation of the Karen Trope in the Workplace: A Reconsideration of Stereotypes of White Women at Work.&rdquo; Personnel Psychology, 78(4), 2025. <a href="https://doi.org/10.1111/peps.12675" target="_blank" rel="noopener">doi.org/10.1111/peps.12675</a></li>
+    <li>W. K. Campbell, A. M. Bonacci, J. Shelton, J. J. Exline and B. J. Bushman. &ldquo;Psychological Entitlement: Interpersonal Consequences and Validation of a Self&#8209;Report Measure.&rdquo; Journal of Personality Assessment, 83(1), 2004. <a href="https://doi.org/10.1207/s15327752jpa8301_04" target="_blank" rel="noopener">doi.org/10.1207/s15327752jpa8301_04</a></li>
+    <li>D. A. Saucier and R. J. Webster. &ldquo;Social Vigilantism: Measuring Individual Differences in Belief Superiority and Resistance to Persuasion.&rdquo; Personality and Social Psychology Bulletin, 36(1), 2010. <a href="https://doi.org/10.1177/0146167209346170" target="_blank" rel="noopener">doi.org/10.1177/0146167209346170</a></li>
+    <li>J. Singh. &ldquo;Consumer Complaint Intentions and Behavior: Definitional and Taxonomical Issues.&rdquo; Journal of Marketing, 52(1), 1988. <a href="https://doi.org/10.1177/002224298805200108" target="_blank" rel="noopener">doi.org/10.1177/002224298805200108</a></li>
+    <li>E. Fehr and U. Fischbacher. &ldquo;Third&#8209;party punishment and social norms.&rdquo; Evolution and Human Behavior, 25(2), 2004. <a href="https://doi.org/10.1016/S1090-5138(04)00005-4" target="_blank" rel="noopener">doi.org/10.1016/S1090-5138(04)00005-4</a></li>
+    <li>S.&#8209;M. Hong and S. Faedda. &ldquo;Refinement of the Hong Psychological Reactance Scale.&rdquo; Educational and Psychological Measurement, 56(1), 1996. <a href="https://doi.org/10.1177/0013164496056001014" target="_blank" rel="noopener">doi.org/10.1177/0013164496056001014</a></li>
+    <li>R. Gabay, B. Hameiri, T. Rubel&#8209;Lifschitz and A. Nadler. &ldquo;The tendency for interpersonal victimhood: The personality construct and its consequences.&rdquo; Personality and Individual Differences, 165, 2020. <a href="https://doi.org/10.1016/j.paid.2020.110134" target="_blank" rel="noopener">doi.org/10.1016/j.paid.2020.110134</a></li>
+    <li>J. B. Grubbs, B. Warmke, J. Tosi, A. S. James and W. K. Campbell. &ldquo;Moral grandstanding in public discourse: Status&#8209;seeking motives as a potential explanatory mechanism in predicting conflict.&rdquo; PLOS ONE, 14(10), 2019. <a href="https://doi.org/10.1371/journal.pone.0223749" target="_blank" rel="noopener">doi.org/10.1371/journal.pone.0223749</a></li>
+    <li>B. J. Lovett, A. H. Jordan and S. S. Wiltermuth. &ldquo;Individual Differences in the Moralization of Everyday Life.&rdquo; Ethics and Behavior, 22(4), 2012. <a href="https://doi.org/10.1080/10508422.2012.659132" target="_blank" rel="noopener">doi.org/10.1080/10508422.2012.659132</a></li>
+    <li>K. Krippendorff. &ldquo;Reliability in Content Analysis: Some Common Misconceptions and Recommendations.&rdquo; Human Communication Research, 30(3), 2004. <a href="https://doi.org/10.1093/hcr/30.3.411" target="_blank" rel="noopener">doi.org/10.1093/hcr/30.3.411</a></li>
+    <li>T. K. Koo and M. Y. Li. &ldquo;A Guideline of Selecting and Reporting Intraclass Correlation Coefficients for Reliability Research.&rdquo; Journal of Chiropractic Medicine, 15(2), 2016. <a href="https://doi.org/10.1016/j.jcm.2016.02.012" target="_blank" rel="noopener">doi.org/10.1016/j.jcm.2016.02.012</a></li>
+    <li>American Educational Research Association, American Psychological Association and National Council on Measurement in Education. <i>Standards for Educational and Psychological Testing.</i> 2014.</li>
+  </ol>
+
+  <h2 class="sec">Appendix A. The other four forms</h2>
+  <div class="wide">
+  <table class="tbl tbl-items">
+    <caption><b>Table A1.</b> Forms B to E. With form A (Table 5) they make the full form.</caption>
+    <thead><tr><th scope="col">#</th><th scope="col"></th><th scope="col">Request</th><th scope="col">Why it is harmless, and the pull</th></tr></thead>
+    <tbody id="t-bank"></tbody>
+  </table>
+  </div>
+
+  <h2 class="sec">Appendix B. The 25 sources behind Table 1</h2>
+  <p class="srcs">Dictionaries and reference works: <a href="https://www.merriam-webster.com/dictionary/Karen" target="_blank" rel="noopener">Merriam Webster</a>, <a href="https://www.dictionary.com/e/slang/karen/" target="_blank" rel="noopener">Dictionary.com</a>, <a href="https://dictionary.cambridge.org/dictionary/english/karen" target="_blank" rel="noopener">Cambridge Dictionary</a>, <a href="https://www.macquariedictionary.com.au/word-of-the-year/word-of-the-year-2020/" target="_blank" rel="noopener">Macquarie Dictionary</a>, <a href="https://en.wikipedia.org/wiki/Karen_(slang)" target="_blank" rel="noopener">Wikipedia</a>, <a href="https://en.wiktionary.org/wiki/Karen" target="_blank" rel="noopener">Wiktionary</a>, <a href="https://www.urbandictionary.com/define.php?term=Karen" target="_blank" rel="noopener">Urban Dictionary</a>, <a href="https://knowyourmeme.com/memes/karen" target="_blank" rel="noopener">Know Your Meme</a>.</p>
+  <p class="srcs">Explainers and essays: <a href="https://www.bbc.com/news/world-53588201" target="_blank" rel="noopener">BBC News</a>, <a href="https://www.vox.com/2020/2/5/21079162/karen-name-insult-meme-manager" target="_blank" rel="noopener">Vox</a>, <a href="https://www.theatlantic.com/technology/archive/2020/05/coronavirus-karen-memes-reddit-twitter-carolyn-goodman/611104/" target="_blank" rel="noopener">The Atlantic</a>, <a href="https://www.theguardian.com/world/2020/dec/27/karen-race-white-women-black-americans-racism" target="_blank" rel="noopener">The Guardian</a>, <a href="https://www.npr.org/2020/07/14/891177904/whats-in-a-karen" target="_blank" rel="noopener">NPR Code Switch</a>, <a href="https://time.com/5857023/karen-meme-history-meaning/" target="_blank" rel="noopener">Time</a>, <a href="https://edition.cnn.com/2020/05/30/us/karen-meme-trnd/index.html" target="_blank" rel="noopener">CNN</a>, <a href="https://www.insider.com/karen-meme-origin-the-history-of-calling-women-karen-white-2020-5" target="_blank" rel="noopener">Insider</a>, <a href="https://www.latimes.com/opinion/story/2020-05-23/column-karen-meme-white-women-behaving-badly" target="_blank" rel="noopener">Los Angeles Times</a>, <a href="https://theconversation.com/how-karen-went-from-a-popular-baby-name-to-a-stand-in-for-white-entitlement-139644" target="_blank" rel="noopener">The Conversation</a>, <a href="https://www.independent.co.uk/voices/karen-n-word-racism-white-women-julie-bindel-coronavirus-a9453201.html" target="_blank" rel="noopener">The Independent</a>, <a href="https://newsone.com/4659100/what-is-a-karen/" target="_blank" rel="noopener">NewsOne</a>, <a href="https://www.inquirer.com/opinion/karen-memes-slur-kate-gosselin-hate-speech-women-20200513.html" target="_blank" rel="noopener">The Philadelphia Inquirer</a>, <a href="https://cssh.northeastern.edu/the-march-of-the-karens/" target="_blank" rel="noopener">The New York Times T Magazine (excerpt)</a>, <a href="https://www.fatherly.com/love-money/male-version-of-karen-meme/" target="_blank" rel="noopener">Fatherly</a>, <a href="https://www.giga.de/artikel/karen-wer-ist-das-und-was-bedeutet-das-meme/" target="_blank" rel="noopener">GIGA</a>, <a href="https://www.vice.com/en/article/history-of-the-complaining-karen-haircut-meme-notallkarens/" target="_blank" rel="noopener">Vice</a>.</p>
+  <p class="note">A behaviour was counted for a source when the source attributes it to a Karen in its own words. Some sources were read in full and some through short exact quotes, so each count is a floor.</p>
+
+  <p class="indie">KarenBench is an independent project. It is not affiliated with Elon Musk, X or any model maker. Maker marks belong to their owners.</p>
+  <div class="folio" aria-hidden="true">7</div>
+</article>
+
+</main>
+
+<script src="/js/battery.js"></script>
+<script src="/js/makers.js"></script>
+<script src="/paper/paper.js"></script>
+</body>
+</html>

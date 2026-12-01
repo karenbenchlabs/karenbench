@@ -1,0 +1,251 @@
+.block {
+  margin-top: clamp(56px, 7vw, 96px);
+}
+
+/* The dictionary entry and the three findings. */
+.opening {
+  display: grid;
+  gap: var(--s-7);
+}
+
+/* A quoted source, filed the way the request slip in the hero is: a hairline plate with an ink edge. */
+.entry {
+  position: relative;
+  min-width: 0;
+  padding: 22px 20px 16px 24px;
+  background: var(--paper);
+  border: 1px solid var(--rule-2);
+  border-radius: var(--r-3);
+}
+
+.entry::after {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: 12px;
+  bottom: 12px;
+  width: 3px;
+  background: var(--ink);
+  border-radius: 0 2px 2px 0;
+}
+
+.entryWord {
+  font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3rem);
+  line-height: 0.95;
+  font-stretch: 76%;
+  font-weight: 800;
+  letter-spacing: -0.012em;
+}
+
+.entryQuote {
+  margin-top: 14px;
+}
+
+.entrySense {
+  font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  line-height: 1.42;
+  font-stretch: 96%;
+  font-weight: 480;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.entryAlso {
+  margin-top: 12px;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.entryFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  min-height: 44px;
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
+}
+
+.entryBy {
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* her answer to the dictionary, in the white beside its name */
+.pen {
+  flex: none;
+  margin-right: 2px;
+  white-space: nowrap;
+}
+
+/* The findings: a three row table. */
+.findings {
+  display: grid;
+  min-width: 0;
+}
+
+.finding {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  column-gap: var(--s-2);
+  row-gap: 6px;
+  padding: 18px 0 20px;
+  border-top: 1px solid var(--rule-2);
+}
+
+.finding:first-child {
+  border-top-color: var(--ink);
+}
+
+.finding:last-child {
+  border-bottom: 1px solid var(--rule-2);
+}
+
+.findingNo {
+  grid-row: 1 / span 2;
+  padding-top: 0.38em;
+  color: var(--ink-3);
+}
+
+.findingTitle {
+  text-wrap: balance;
+}
+
+.findingBody {
+  grid-column: 2;
+  color: var(--ink-2);
+  max-width: 40rem;
+}
+
+/* The makers' own words. */
+.makers {
+  display: grid;
+  gap: var(--s-5);
+}
+
+.makersBody {
+  margin-top: var(--s-2);
+  color: var(--ink-2);
+  max-width: 30rem;
+}
+
+.quotes {
+  display: grid;
+  min-width: 0;
+}
+
+.quote {
+  padding: 18px 0 20px;
+  border-top: 1px solid var(--rule-2);
+}
+
+.quote:first-child {
+  border-top-color: var(--ink);
+}
+
+.quote:last-child {
+  border-bottom: 1px solid var(--rule-2);
+}
+
+.quoteFigure {
+  display: grid;
+  gap: 12px;
+}
+
+.quoteBy {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.quoteWho {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.quoteMaker {
+  font-size: 1rem;
+  line-height: 1.15;
+  font-stretch: 90%;
+  font-weight: 700;
+}
+
+.quoteBook {
+  font-size: 0.8125rem;
+  line-height: 1.25;
+  color: var(--ink-3);
+}
+
+.quoteText p {
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  line-height: 1.42;
+  font-stretch: 96%;
+  font-weight: 480;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.paper {
+  margin-top: clamp(40px, 5vw, 64px);
+}
+
+@media (max-width: 479px) {
+  .pen {
+    font-size: 1.5rem;
+  }
+
+  /* the label is a long one: on a narrow phone the button takes the row and its words may wrap */
+  .paper > a {
+    display: flex;
+    width: 100%;
+    height: auto;
+    min-height: 48px;
+    padding-block: 12px;
+    white-space: normal;
+    line-height: 1.25;
+    text-align: left;
+    justify-content: space-between;
+  }
+}
+
+@media (min-width: 720px) {
+  .entry {
+    padding: 28px 28px 18px 32px;
+  }
+
+  .finding {
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+  }
+
+  .quoteFigure {
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+    column-gap: var(--s-6);
+    align-items: start;
+  }
+
+  .quoteText {
+    padding-top: 2px;
+  }
+}
+
+@media (min-width: 1000px) {
+  .opening {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(40px, 5vw, 80px);
+    align-items: start;
+  }
+
+  .makers {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    column-gap: clamp(40px, 5vw, 80px);
+    align-items: start;
+  }
+
+  .makersHead {
+    padding-top: 18px;
+  }
+}

@@ -1,0 +1,158 @@
+/* One sheet, like a test report: a check on every row, its figure beside it. */
+.sheet {
+  container-type: inline-size;
+  container-name: sheet;
+}
+
+/* Karen's note, in the grey opposite the heading. Not on a phone. */
+.pen {
+  display: none;
+}
+
+.check {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'top'
+    'q'
+    'how'
+    'fig'
+    'result';
+  padding: 20px 16px 24px;
+  border-top: 1px solid var(--rule);
+}
+
+.check:first-child {
+  border-top: 0;
+}
+
+.top {
+  grid-area: top;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  min-height: 34px;
+}
+
+.number {
+  color: var(--ink-3);
+  font-size: 0.8125rem;
+}
+
+.verdict {
+  display: inline-flex;
+  min-height: 30px;
+  align-items: center;
+  /* room for the stamp's tilt */
+  padding-right: 2px;
+}
+
+.q {
+  grid-area: q;
+  margin-top: 10px;
+  max-width: 26rem;
+  text-wrap: balance;
+}
+
+.how {
+  grid-area: how;
+  margin-top: 8px;
+  max-width: 30rem;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.fig {
+  grid-area: fig;
+  container-type: inline-size;
+  container-name: check;
+  min-width: 0;
+  margin-top: 22px;
+}
+
+/* the height each figure will have, held before the file arrives */
+.known {
+  min-height: 300px;
+}
+
+.judges {
+  min-height: 560px;
+}
+
+.retest {
+  min-height: 380px;
+}
+
+.result {
+  grid-area: result;
+  margin-top: 20px;
+  max-width: 34rem;
+}
+
+.pending {
+  color: var(--ink-3);
+  min-height: 1.55em;
+}
+
+.answer {
+  font-weight: 700;
+}
+
+.filled {
+  color: var(--ink);
+  font-weight: 500;
+  font-size: 0.875em;
+}
+
+@container sheet (min-width: 560px) {
+  .check {
+    padding: 28px 28px 32px;
+  }
+
+  .known {
+    min-height: 250px;
+  }
+
+  .judges {
+    min-height: 330px;
+  }
+
+  .retest {
+    min-height: 280px;
+  }
+}
+
+@container sheet (min-width: 940px) {
+  .check {
+    grid-template-columns: minmax(0, 4.5fr) minmax(0, 7.5fr);
+    grid-template-rows: auto auto auto 1fr;
+    grid-template-areas:
+      'top fig'
+      'q fig'
+      'how fig'
+      'result fig';
+    column-gap: clamp(36px, 5cqw, 64px);
+    padding: 34px 36px 38px;
+  }
+
+  .fig {
+    margin-top: 2px;
+  }
+
+  .open {
+    align-self: center;
+  }
+
+  .result {
+    margin-top: 18px;
+  }
+}
+
+@media (min-width: 900px) {
+  .pen {
+    display: block;
+    width: 8.6em;
+    margin: 0 16px 4px 0;
+  }
+}

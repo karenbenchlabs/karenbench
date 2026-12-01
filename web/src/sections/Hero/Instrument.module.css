@@ -1,0 +1,462 @@
+.instrument {
+  --pad: 14px;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+/* when the instrument is stretched to the height of the column beside it, the readings take up the slack */
+.body {
+  flex: 1;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto auto;
+}
+
+.meter {
+  padding: var(--pad) var(--pad) 0;
+}
+
+.counter {
+  color: var(--ink-2);
+  font-size: 0.75rem;
+  min-width: 7ch;
+  text-align: right;
+}
+
+.pause {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-right: -6px;
+  border-radius: var(--r-2);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--rule-2);
+  transition: background-color var(--t-1) var(--ease-out);
+}
+
+.pause:hover,
+.pause:focus-visible {
+  background: var(--bench);
+}
+
+.pause svg {
+  fill: currentColor;
+}
+
+/* The readout: who is on the meter, the number, the class, the same number in karens. */
+.readout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'who score'
+    'class kn';
+  align-items: end;
+  column-gap: var(--s-4);
+  row-gap: 10px;
+  padding: 14px var(--pad) 16px;
+  transition: opacity var(--t-2) var(--ease-out);
+}
+
+.readoutOut,
+.axesOut {
+  opacity: 0;
+  transition-duration: var(--t-1);
+}
+
+.who {
+  grid-area: who;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  align-self: center;
+}
+
+.whoMark {
+  flex: none;
+}
+
+.whoText {
+  min-width: 0;
+}
+
+.modelName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 1.25rem;
+}
+
+.maker {
+  margin-top: 5px;
+  color: var(--ink-3);
+}
+
+.score {
+  grid-area: score;
+  text-align: right;
+}
+
+.scoreLabel {
+  color: var(--ink-3);
+  font-size: 0.6875rem;
+}
+
+.scoreValue {
+  margin-top: 4px;
+  font-size: 3.5rem;
+  min-height: 0.85em;
+}
+
+.class {
+  grid-area: class;
+  min-height: 28px;
+  display: flex;
+  align-items: center;
+  /* room for the stamp's tilt */
+  padding-left: 2px;
+}
+
+.kn {
+  grid-area: kn;
+  text-align: right;
+  font-size: 1rem;
+  line-height: 1.2;
+  color: var(--ink-2);
+  align-self: center;
+}
+
+/* The five readings */
+.axes {
+  display: grid;
+  align-content: space-evenly;
+  gap: 1px;
+  padding: 10px var(--pad) 12px;
+  border-top: 1px solid var(--rule);
+  transition: opacity var(--t-2) var(--ease-out);
+}
+
+/* The specimen tray. On a phone it is one row that scrolls sideways and every model is a 40 px target.
+   From 600 px up there is room for all of them at once and it is a grid. */
+.tray {
+  display: flex;
+  gap: 2px;
+  min-height: 58px;
+  padding: 8px var(--pad) 9px;
+  border-top: 1px solid var(--rule);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--pad);
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  /* the row fades out at the right edge: there is more */
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 34px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 34px), transparent);
+}
+
+.tray::-webkit-scrollbar {
+  display: none;
+}
+
+.trayItem {
+  flex: 0 0 40px;
+  display: flex;
+  scroll-snap-align: start;
+}
+
+/* so the last model can be scrolled clear of the fade */
+.trayItem:last-child {
+  flex-basis: 66px;
+  padding-right: 26px;
+}
+
+.trayButton {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 40px;
+  padding: 2px 5px 8px;
+  border-radius: var(--r-2);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.trayButton > span {
+  transition:
+    box-shadow var(--t-1) var(--ease-out),
+    transform var(--t-2) var(--ease-out),
+    opacity var(--t-1) var(--ease-out);
+  opacity: 0.62;
+}
+
+.trayButton:hover > span,
+.trayButton:focus-visible > span {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+.trayOn > span {
+  opacity: 1;
+  box-shadow:
+    inset 0 0 0 1px var(--ink),
+    0 0 0 1px var(--ink);
+}
+
+/* how long this one has left on the meter */
+.trayButton::after {
+  content: '';
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  bottom: 1px;
+  height: 2px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+.trayOn::after {
+  transform: scaleX(1);
+}
+
+.trayRunning::after {
+  animation: dwell 4600ms linear both;
+}
+
+@keyframes dwell {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* The line of live results */
+.ticker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 var(--pad);
+  border-top: 1px solid var(--rule);
+  background: var(--bench);
+  border-radius: 0 0 calc(var(--r-3) - 1px) calc(var(--r-3) - 1px);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.tickerHead {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  flex: none;
+  color: var(--ink);
+}
+
+.tickerRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+  justify-content: flex-end;
+  animation: arrive var(--t-2) var(--ease-out) both;
+}
+
+.tickerWho {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.875rem;
+  font-stretch: 92%;
+  font-weight: 600;
+}
+
+/* the reading, set like a small readout so it cannot be read as part of the time beside it */
+.tickerScore {
+  flex: none;
+  padding: 3px 5px 2px;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: var(--r-1);
+  font-weight: 500;
+  font-size: 0.75rem;
+  line-height: 1;
+}
+
+.tickerTag {
+  flex: none;
+  padding: 3px 5px 2px;
+  border: 1px solid var(--rule-2);
+  border-radius: var(--r-1);
+  font-size: 0.625rem;
+  color: var(--ink-2);
+}
+
+.tickerAgo {
+  flex: none;
+  color: var(--ink-3);
+  font-size: 0.75rem;
+  min-width: 8ch;
+  text-align: right;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 479px) {
+  .tickerTag {
+    display: none;
+  }
+
+  .tickerAgo {
+    min-width: 0;
+  }
+}
+
+@media (min-width: 1100px) and (max-height: 860px) {
+  .instrument {
+    --axis-row: 25px;
+    --panel-strip: 36px;
+  }
+
+  .instrument .readout {
+    padding-top: 12px;
+    padding-bottom: 12px;
+    row-gap: 6px;
+  }
+
+  .instrument .axes {
+    padding-top: 7px;
+    padding-bottom: 8px;
+  }
+
+  .instrument .tray {
+    min-height: 50px;
+    padding-top: 7px;
+    padding-bottom: 8px;
+  }
+
+  .instrument .ticker {
+    min-height: 40px;
+  }
+
+  .instrument .scoreValue {
+    font-size: 3.75rem;
+  }
+}
+
+@media (min-width: 600px) {
+  .instrument {
+    --pad: 20px;
+  }
+
+  .tray {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(30px, 1fr));
+    gap: 4px;
+    justify-items: center;
+    padding: 9px var(--pad) 9px;
+    overflow: visible;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .trayItem,
+  .trayItem:last-child {
+    flex: none;
+    width: 100%;
+    max-width: 44px;
+    padding-right: 0;
+  }
+
+  .trayButton {
+    padding: 2px 2px 8px;
+  }
+
+  .scoreValue {
+    font-size: 4.25rem;
+  }
+
+  .modelName {
+    font-size: 1.375rem;
+  }
+
+  .readout {
+    padding-top: 16px;
+    padding-bottom: 18px;
+  }
+}
+
+/* Tablet: the instrument lies down. Dial and tray on the left, the readout and the five readings on the
+   right, the live line across the foot. The tray is two rows of 44 px targets: this is a touch screen. */
+@media (min-width: 720px) and (max-width: 1099.98px) {
+  .body {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      'meter readout'
+      'tray axes'
+      'ticker ticker';
+  }
+
+  .meter {
+    grid-area: meter;
+    padding-bottom: var(--pad);
+  }
+
+  .readout {
+    grid-area: readout;
+    border-left: 1px solid var(--rule);
+    padding-top: 20px;
+    align-self: stretch;
+    align-content: center;
+  }
+
+  .modelName {
+    font-size: 1.25rem;
+  }
+
+  .axes {
+    grid-area: axes;
+    border-left: 1px solid var(--rule);
+    align-content: center;
+  }
+
+  .tray {
+    grid-area: tray;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    row-gap: 2px;
+    align-content: center;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .trayButton {
+    min-height: 44px;
+    padding: 2px 4px 8px;
+  }
+
+  .ticker {
+    grid-area: ticker;
+  }
+
+  .scoreValue {
+    font-size: 3.75rem;
+  }
+}
