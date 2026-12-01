@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react';
-import { BOARD, GITHUB, HOW, PEN, SITE, VALIDITY } from '../content/content';
+import { BOARD, COIN, GITHUB, HOW, PEN, SITE, VALIDITY } from '../content/content';
 import { leading, useResults, useValidity, type ResultModel } from '../lib/data';
 import { axisVar, kb, tierBands, tierName, type KbHit } from '../lib/kb';
 import { cx, one } from '../lib/format';
@@ -24,6 +24,8 @@ function fill(template: string, values: Record<string, string | number | null | 
 }
 
 const host = SITE.url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+/* ?ca=1 prints the coin address in the footer: the copy of a picture that is posted, not the one in the readme */
+const withCoin = new URLSearchParams(window.location.search).has('ca') && Boolean(SITE.coin.address);
 
 function Sheet({ name, ready, kicker, title, sub, pen, children }: { name: string; ready: boolean; kicker: string; title: string; sub?: string; pen?: string; children: ReactNode }) {
   return (
@@ -48,6 +50,12 @@ function Sheet({ name, ready, kicker, title, sub, pen, children }: { name: strin
             <img src="/img/kn.svg" width="26" height="26" alt="" />
             {SITE.name}
           </span>
+          {withCoin ? (
+            <span className={s.coin}>
+              <b>{COIN.short}</b>
+              {SITE.coin.address}
+            </span>
+          ) : null}
           <span className={s.host}>{host}</span>
         </footer>
         <div className={s.ruler} aria-hidden="true" />
