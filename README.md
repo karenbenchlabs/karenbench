@@ -164,6 +164,6 @@ The fastest ways to improve KarenBench, in order of how much they would help:
 
 The code, the requests, the scorer and the data are released under the [MIT License](LICENSE).
 
-The maker marks in `web/public/img/makers` belong to their makers and are used only to say whose model a result is. Karen the bench and the KarenBench name are ours: use them to talk about KarenBench, not to pass something else off as it.
+The maker marks in `web/public/img/makers` belong to their makers and are used only to say whose model a result is. Karen the bench and the KarenBench name are ours: use them to talk about KarenBench, not to pass something else off as it. The details are in [NOTICE](NOTICE).
 
 KarenBench is the flagship project of KarenBench Labs. Our further AI work will be published under this account.

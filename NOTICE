@@ -1,0 +1,17 @@
+KarenBench
+Copyright (c) 2026 KarenBench Labs
+
+The MIT License in the LICENSE file covers the code, the requests, the scorer
+and the data in this repository.
+
+It does not cover two things:
+
+1. The maker marks in web/public/img/makers. They belong to their makers and
+   are used here only to say whose model a result is. They were taken
+   unchanged from the open lobe icons set.
+
+2. The KarenBench name and the mascot, Karen the bench. Use them to talk
+   about KarenBench. Do not use them to pass something else off as it.
+
+KarenBench is an independent project. It is not affiliated with Elon Musk,
+X or any model maker.
