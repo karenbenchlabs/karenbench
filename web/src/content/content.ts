@@ -11,10 +11,17 @@ export const SITE = {
   url: 'https://karenbenchai.si',
   /* Filled in when there is something to show. Empty means the piece is not rendered at all. */
   coin: { ticker: '', address: '', chain: 'Solana', link: '' },
-  x: '',
+  x: 'https://x.com/KarenBenchLabs',
+  xHandle: '@KarenBenchLabs',
   github: 'https://github.com/karenbenchlabs/karenbench',
   paper: '/paper/'
 };
+
+/* Where else to find us. The marks are the owners' own, unchanged. */
+export const SOCIAL = [
+  { key: 'github', label: 'GitHub', title: 'KarenBench on GitHub', href: SITE.github, icon: '/img/social/github.svg' },
+  { key: 'x', label: 'X', title: 'KarenBench Labs on X', href: SITE.x, icon: '/img/social/x.svg' }
+];
 
 /* The post that started it. Text is exact. */
 export const POST = {

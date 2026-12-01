@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import { SITE } from '../../content/content';
+import { SITE, SOCIAL } from '../../content/content';
 import { kb } from '../../lib/kb';
 import { NAV, PRIMARY } from '../../lib/nav';
 import { cx } from '../../lib/format';
@@ -87,6 +87,14 @@ export default function Header() {
         </nav>
 
         <div className={s.actions}>
+          <span className={s.social}>
+            {SOCIAL.map((l) => (
+              <a key={l.key} className={s.socialLink} href={l.href} target="_blank" rel="noopener noreferrer" title={l.title}>
+                <img src={l.icon} width="18" height="18" alt="" />
+                <span className="sr-only">{l.title}</span>
+              </a>
+            ))}
+          </span>
           <CoinSlot className={s.coinInBar} />
           <Button size="sm" href={PRIMARY.href} className={s.cta}>
             {PRIMARY.label}
@@ -108,6 +116,12 @@ export default function Header() {
           {NAV.map((n) => (
             <a key={n.id} href={n.href} className={s.menuLink} onClick={() => setOpen(false)}>
               {n.label}
+            </a>
+          ))}
+          {SOCIAL.map((l) => (
+            <a key={l.key} href={l.href} className={cx(s.menuLink, s.menuOut)} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>
+              <img src={l.icon} width="18" height="18" alt="" />
+              {l.title}
             </a>
           ))}
         </nav>

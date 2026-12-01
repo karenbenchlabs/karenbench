@@ -101,6 +101,44 @@
   margin-left: auto;
 }
 
+/* GitHub and X: in the bar on wide screens, in the menu on a phone */
+.social {
+  display: none;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.socialLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-2);
+  box-shadow: inset 0 0 0 1px var(--rule-2);
+  transition: background-color var(--t-1) var(--ease-out);
+}
+
+.socialLink:hover,
+.socialLink:focus-visible {
+  background: var(--bench);
+}
+
+.socialLink img {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+.menuOut {
+  gap: var(--s-3);
+}
+
+.menuOut img {
+  width: 18px;
+  height: 18px;
+}
+
 .menuButton {
   display: inline-flex;
   align-items: center;
@@ -251,6 +289,10 @@ a.coinTicker:focus-visible {
 }
 
 @media (min-width: 1000px) {
+  .social {
+    display: flex;
+  }
+
   .nav {
     display: flex;
   }

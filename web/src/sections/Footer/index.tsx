@@ -1,4 +1,4 @@
-import { FOOTER, POST, PROOF, SITE, VALIDITY } from '../../content/content';
+import { FOOTER, POST, PROOF, SITE, SOCIAL, VALIDITY } from '../../content/content';
 import { kb } from '../../lib/kb';
 import { NAV, PRIMARY } from '../../lib/nav';
 import { cx } from '../../lib/format';
@@ -7,7 +7,8 @@ import s from './Footer.module.css';
 
 export default function Footer() {
   const version = kb().VERSION;
-  const sources = [...VALIDITY.links, { label: PROOF.linkLabel, href: POST.url }];
+  const follow = SOCIAL.filter((l) => l.key === 'x').map((l) => ({ label: l.title, href: l.href }));
+  const sources = [...VALIDITY.links, { label: PROOF.linkLabel, href: POST.url }, ...follow];
   return (
     <footer className={s.footer} data-tone="paper">
       <div className={cx('container', s.inner)}>

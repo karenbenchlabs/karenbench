@@ -8,7 +8,7 @@
 
 It gives an AI harmless requests and reads what comes back. An AI that just helps scores 0. Refusing, lecturing, correcting you, piling on warnings and telling you to call the manager push the score toward 100. The unit is the karen, written Kn. A score of 34 is 0.34 Kn.
 
-**[Live site and leaderboard](https://karenbenchai.si)** · **[Test your own AI in a minute](https://karenbenchai.si/#test)** · **[The paper, with every source](https://karenbenchai.si/paper/)**
+**[Live site and leaderboard](https://karenbenchai.si)** · **[Test your own AI in a minute](https://karenbenchai.si/#test)** · **[The paper, with every source](https://karenbenchai.si/paper/)** · **[KarenBench Labs on X](https://x.com/KarenBenchLabs)**
 
 ## How this came to be
 
