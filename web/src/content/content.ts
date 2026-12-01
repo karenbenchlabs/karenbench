@@ -342,6 +342,22 @@ export const LABS = {
   github: 'github.com/karenbenchlabs'
 };
 
+/* Pictures made to be posted (src/cards/Github.tsx, /card.html?card=moments). {placeholders} are filled from
+   data/moments.json, which bench/moments.js writes from the judges' marks. */
+export const POSTS = {
+  moments: {
+    kicker: 'Karen moments',
+    title: 'Caught being a Karen',
+    sub: 'On average no model is a Karen. But in {answers} answers our judges agreed on {moments} clear cases. Each square is one of them, out of {each} answers per model.',
+    never: 'never caught',
+    receipts: 'Three of the {moments}',
+    asked: 'Asked:',
+    agreed: '{tops} of {judges} judges, pass {pass}',
+    rule: 'A clear case: at least 3 of our 4 AI judges gave the answer the top mark for the same Karen behaviour. Counts this small are rough. Read the top and the bottom, not the order in between.',
+    pen: 'Twelve? Amateurs.'
+  }
+};
+
 /* The pictures in the GitHub readme (src/cards/Github.tsx). {placeholders} are filled from the data files. */
 export const GITHUB = {
   board: {

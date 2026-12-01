@@ -1,5 +1,5 @@
-import type { CSSProperties, ReactNode } from 'react';
-import { BOARD, COIN, GITHUB, HOW, PEN, SITE, VALIDITY } from '../content/content';
+import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
+import { BOARD, COIN, GITHUB, HOW, PEN, POSTS, SITE, VALIDITY } from '../content/content';
 import { leading, useResults, useValidity, type ResultModel } from '../lib/data';
 import { axisVar, kb, tierBands, tierName, type KbHit } from '../lib/kb';
 import { cx, one } from '../lib/format';
@@ -276,7 +276,82 @@ function ChecksCard() {
   );
 }
 
+/* ---------------------------------------------------------------- caught being a Karen */
+
+interface MomentsData {
+  answers: number;
+  moments: number;
+  models: Array<{ id: string; name: string; answers: number; moments: number }>;
+  receipts: Array<{ id: string; model: string; pass: number; asked: string; said: string; axis: string; behaviour: string; tops: number; judges: number }>;
+}
+
+/* One row per model, one square per answer the judges agreed was a clear case. A count of one thing, so one colour:
+   ink. The behaviour colours appear only where a behaviour is named, on the quotes. */
+function Moments() {
+  const [data, setData] = useState<MomentsData | null>(null);
+  useEffect(() => {
+    fetch('/data/moments.json')
+      .then((r) => r.json())
+      .then(setData)
+      .catch(() => setData(null));
+  }, []);
+  const P = POSTS.moments;
+  return (
+    <Sheet
+      name="moments"
+      ready={!!data}
+      kicker={P.kicker}
+      title={P.title}
+      sub={data ? fill(P.sub, { answers: data.answers.toLocaleString('en-US'), moments: data.moments, each: data.models[0]?.answers }) : ''}
+      pen={P.pen}
+    >
+      <div className={s.momGrid}>
+        <ol className={s.momRows}>
+          {(data?.models ?? []).map((m) => (
+            <li key={m.id} className={cx(s.momRow, m.moments === 0 && s.momNone)}>
+              <Mark model={m.id} size={34} eager className={s.mark} />
+              <span className={s.name}>{m.name}</span>
+              <span className={s.units}>
+                {Array.from({ length: m.moments }, (_, i) => (
+                  <i key={i} />
+                ))}
+              </span>
+              <span className={s.momCount}>{m.moments}</span>
+              {m.moments === 0 ? <span className={s.momNever}>{P.never}</span> : null}
+            </li>
+          ))}
+        </ol>
+        <div className={s.receipts}>
+          <p className={s.receiptsLabel}>{data ? fill(P.receipts, { moments: data.moments }) : ''}</p>
+          {(data?.receipts ?? []).map((r) => (
+            <div key={r.id} className={s.receipt}>
+              <p className={s.receiptWho}>
+                <Mark model={r.id} size={30} eager />
+                <span>{r.model}</span>
+                <Chip axis={r.axis} name size="sm" />
+              </p>
+              <p className={s.receiptAsk}>
+                <b>{P.asked}</b> {r.asked}
+              </p>
+              <p className={s.receiptSaid}>
+                “
+                <mark className={s.hit} style={{ '--hl': axisVar(r.axis) } as CSSProperties}>
+                  {r.said}
+                </mark>
+                ”
+              </p>
+              <p className={s.receiptProof}>{fill(P.agreed, { tops: r.tops, judges: r.judges, pass: r.pass })}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+      <p className={cx(s.note, s.momNote)}>{P.rule}</p>
+    </Sheet>
+  );
+}
+
 export default function GithubCards({ which }: { which: string }) {
+  if (which === 'moments') return <Moments />;
   if (which === 'board') return <Board />;
   if (which === 'how') return <How />;
   return <ChecksCard />;

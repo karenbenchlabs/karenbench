@@ -144,7 +144,7 @@ function Banner() {
 
 export default function Cards() {
   const which = new URLSearchParams(window.location.search).get('card');
-  if (which === 'board' || which === 'how' || which === 'checks') return <GithubCards which={which} />;
+  if (which === 'board' || which === 'how' || which === 'checks' || which === 'moments') return <GithubCards which={which} />;
   if (which === 'labsBanner') return <LabsCards />;
   if (which === 'social') return <Social />;
   return which === 'banner' ? <Banner /> : <Og />;

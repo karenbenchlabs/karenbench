@@ -540,3 +540,139 @@
 .checks .pen {
   top: 104px;
 }
+
+/* ---------------------------------------------------------------- caught being a Karen */
+
+.momGrid {
+  display: grid;
+  grid-template-columns: 640px minmax(0, 1fr);
+  column-gap: 32px;
+  align-items: start;
+  padding-top: 18px;
+  border-top: 2px solid var(--ink);
+}
+
+.momRows {
+  display: grid;
+}
+
+/* the count sits at the end of its own squares, where the eye already is */
+.momRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 47px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.momRow .name {
+  flex: none;
+  width: 216px;
+  font-size: 21px;
+  white-space: nowrap;
+}
+
+/* one square for one answer, a gap of paper between them */
+.units {
+  display: flex;
+  flex: none;
+  gap: 3px;
+  height: 24px;
+}
+
+.units i {
+  width: 24px;
+  height: 24px;
+  border-radius: 3px;
+  background: var(--ink);
+}
+
+.momCount {
+  font-family: var(--font-data);
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+}
+
+.momNone .units {
+  display: none;
+}
+
+.momNone .momCount {
+  color: var(--ink-3);
+}
+
+.momNever {
+  font-size: 17px;
+  font-stretch: 70%;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.receipts {
+  display: grid;
+  gap: 16px;
+}
+
+.receiptsLabel {
+  font-size: 17px;
+  font-stretch: 70%;
+  font-weight: 680;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.receipt {
+  padding: 18px 20px 16px;
+  border: 1px solid var(--rule-2);
+  border-radius: var(--r-3);
+  background: var(--bench);
+}
+
+.receiptWho {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-stretch: 86%;
+  font-weight: 700;
+}
+
+.receiptWho > :last-child {
+  margin-left: auto;
+}
+
+.receiptAsk {
+  margin-top: 10px;
+  font-size: 17px;
+  line-height: 1.35;
+  color: var(--ink-2);
+}
+
+.receiptAsk b {
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.receiptSaid {
+  margin-top: 10px;
+  font-size: 29px;
+  line-height: 1.16;
+  font-stretch: 80%;
+  font-weight: 760;
+  letter-spacing: -0.005em;
+}
+
+.receiptProof {
+  margin-top: 10px;
+  font-family: var(--font-data);
+  font-size: 15px;
+  color: var(--ink-2);
+}
+
+.momNote {
+  max-width: none;
+}
+
