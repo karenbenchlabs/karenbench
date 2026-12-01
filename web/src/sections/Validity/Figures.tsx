@@ -483,13 +483,22 @@ export function OpenLinks({ version, date }: { version: string; date: string }) 
       {VALIDITY.links.map((l) => {
         const file = /\.json$/i.test(l.href);
         const code = /\.js$/i.test(l.href);
+        /* a link to another site opens beside this one, and is printed without its scheme */
+        const out = /^https?:\/\//i.test(l.href);
         return (
           <li key={l.href} className={s.openRow}>
-            <Button variant="secondary" href={l.href} arrow={file ? 'down' : 'right'} className={s.openButton} {...(file ? { download: '' } : null)}>
+            <Button
+              variant="secondary"
+              href={l.href}
+              arrow={file ? 'down' : 'right'}
+              className={s.openButton}
+              {...(file ? { download: '' } : null)}
+              {...(out ? { target: '_blank', rel: 'noopener noreferrer' } : null)}
+            >
               {l.label}
             </Button>
             <span className={cx(s.openPath, 't-data')}>
-              {l.href}
+              {out ? l.href.replace(/^https?:\/\//i, '') : l.href}
               {code && version ? <span className={s.openMeta}>v{version}</span> : null}
               {file && date ? <span className={s.openMeta}>{date}</span> : null}
             </span>

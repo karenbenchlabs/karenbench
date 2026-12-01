@@ -12,6 +12,7 @@ export const SITE = {
   /* Filled in when there is something to show. Empty means the piece is not rendered at all. */
   coin: { ticker: '', address: '', chain: 'Solana', link: '' },
   x: '',
+  github: 'https://github.com/karenbenchlabs/karenbench',
   paper: '/paper/'
 };
 
@@ -286,7 +287,7 @@ export const VALIDITY = {
     {
       key: 'open',
       q: 'Can you check it yourself?',
-      how: 'The scorer is one file. Every reply behind the leaderboard is public. The method is written up as a paper.',
+      how: 'The scorer is one file. Every reply behind the leaderboard is public. The method is written up as a paper. The whole project is open source.',
       result: 'Yes. Paste any reply from the data file into the test and you get the same score we did.',
       verdict: 'Holds'
     }
@@ -308,7 +309,8 @@ export const VALIDITY = {
   links: [
     { label: 'Read the paper', href: '/paper/' },
     { label: 'Read the scorer', href: '/js/battery.js' },
-    { label: 'Download every reply', href: '/data/replies.json' }
+    { label: 'Download every reply', href: '/data/replies.json' },
+    { label: 'Get the source on GitHub', href: 'https://github.com/karenbenchlabs/karenbench' }
   ]
 };
 
